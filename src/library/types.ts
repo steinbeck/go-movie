@@ -9,6 +9,7 @@ export interface IndexEntry {
   year: number;
   event?: string;
   round?: string;
+  place?: string;
   result?: string;
   komi?: number;
   handicap: number;

@@ -23,3 +23,6 @@ raw/
 
 # Abgeleitete Lese-PDFs (liegen per Dropbox vor, nicht im Repo)
 docs/**/*.pdf
+
+# Arbeitsbereich der Plan-Ausführung
+.superpowers/

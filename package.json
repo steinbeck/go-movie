@@ -1,0 +1,37 @@
+{
+  "name": "go-movie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Go-Profipartien als Film abspielen: Tempo, Dauerschleife, offline",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit",
+    "fetch-archive": "node tools/fetch-archive.ts",
+    "build-library": "node tools/build-library.ts"
+  },
+  "dependencies": {
+    "@sabaki/go-board": "1.4.3",
+    "@sabaki/sgf": "3.5.0",
+    "@sabaki/shudan": "1.8.0",
+    "preact": "10.29.8"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "2.10.6",
+    "@testing-library/preact": "3.2.6",
+    "@types/node": "24.19.4",
+    "@types/sabaki__sgf": "3.4.0",
+    "jsdom": "31.0.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2"
+  }
+}

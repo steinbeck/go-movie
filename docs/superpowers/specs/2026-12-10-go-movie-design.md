@@ -1,9 +1,7 @@
 # Go-Movie: Design-Spezifikation
 
 **Stand:** 2026-12-10
-**Status:** ENTWURF. Die beiden Entwurfsteile wurden im Gespräch gutgeheißen, die
-schriftliche Fassung ist aber noch nicht durchgesehen und freigegeben. Offene
-Entscheidungen stehen in Abschnitt 14.
+**Status:** FREIGEGEBEN am 2026-12-10. Die Entscheidungen stehen in Abschnitt 14.
 
 ## 1. Zweck
 
@@ -34,7 +32,8 @@ und am Mac nutzt, auch unterwegs ohne Netz.
 - Touch (iPad/iPhone): große Knöpfe; ein Tipp aufs Brett startet oder pausiert.
 - Zug vor/zurück pausiert die Wiedergabe. Der Schieberegler ändert den Wiedergabezustand
   nicht: Lief die Partie, läuft sie ab der neuen Stelle weiter.
-- Eine Tempoänderung wirkt ab dem nächsten Zug.
+- Eine Tempoänderung wirkt sofort: Der nächste Zug folgt im neuen Abstand, gemessen ab
+  der Änderung.
 
 ### Anzeige
 - Der letzte Zug ist markiert (Kreis auf dem Stein).
@@ -272,9 +271,11 @@ Von Hand gepflegt, später erweiterbar:
 Alias-Tabelle. `limit` deckelt die Sammlung, wobei die neuesten zuerst kommen.
 
 ### Aufbereitung (`tools/`)
-1. `npm run fetch-archive`: lädt `games.7z` in ein Arbeitsverzeichnis außerhalb des Repos
-   oder in das per `.gitignore` ausgeschlossene `raw/` und entpackt es mit `7zz`.
-   Downloaddatum und SHA-256 werden protokolliert.
+1. `npm run fetch-archive`: lädt `games.7z` nach `../go-movie-data/` (überschreibbar mit
+   `GO_MOVIE_DATA`) und entpackt es mit `7zz` in ein Cache-Verzeichnis außerhalb von
+   Dropbox (`~/Library/Caches/go-movie` bzw. `~/.cache/go-movie`, überschreibbar mit
+   `GO_MOVIE_CACHE`), damit nicht 99.000 Einzeldateien synchronisiert werden.
+   Downloaddatum und SHA-256 werden in `archive.json` neben dem Archiv protokolliert.
 2. `npm run build-library`:
    - löst die Auswahlregeln gegen das entpackte Archiv auf;
    - verwirft `US[GoGoD…]`, kommentierte AlphaGo-Fassungen (`*c.sgf`), andere Brettgrößen
@@ -347,7 +348,8 @@ Rechenserver.
 - Repository: Code, Dokumentation, Auswahlregeln und später die aufbereiteten
   Partien.
 - Außerhalb des Repos (`../go-movie-data/`, nicht versioniert): das heruntergeladene
-  Gesamtarchiv `games.7z` und sein entpackter Inhalt.
+  Gesamtarchiv `games.7z` und `archive.json`. Der entpackte Inhalt liegt im
+  Cache-Verzeichnis außerhalb von Dropbox, siehe Abschnitt 6.
 
 ## 13. Reihenfolge der Umsetzung (Grobplan)
 Der ausführliche Implementierungsplan folgt nach Freigabe dieser Spezifikation.
@@ -360,23 +362,32 @@ Der ausführliche Implementierungsplan folgt nach Freigabe dieser Spezifikation.
 7. Offline/PWA, Über-Seite.
 8. Browser-Abnahme, Veröffentlichung auf GitHub Pages.
 
-## 14. Offene Entscheidungen
+## 14. Entscheidungen (getroffen am 2026-12-10)
 
-1. **Freigabe dieser schriftlichen Spezifikation** durch Christoph. Erst danach folgt
-   der Implementierungsplan.
-2. **AlphaGo-Partien im öffentlichen Repository.** DeepMind hat die Partien
-   veröffentlicht, aber nie eine Lizenz genannt. Züge gelten allgemein als Fakten ohne
-   Urheberrecht, und die Partien sind vielfach gespiegelt. Für das öffentliche Repo gilt
-   aber die Regel „keine Daten mit unklarer Lizenz“. Möglichkeiten:
-   - (a) aufnehmen, mit Quellenangabe; die drei AlphaGo-Sammlungen bleiben;
-   - (b) weglassen; die KI-Ära besteht dann nur aus menschlichen Finals ab 2016;
-   - (c) nicht ins Repo legen, sondern beim Bau in CI aus Brouwers Archiv holen. Rechtlich
-     ändert das wenig, denn die Seite verteilt die Partien trotzdem.
-   Empfehlung: (a), weil Züge Fakten sind und die Kommentare weggelassen werden. Die
-   Entscheidung liegt bei Christoph.
-3. **Aufbereitete Brouwer-Partien im Repository.** Brouwer erklärt sie für gemeinfrei,
-   die Lizenz ist also klar. Vorgesehen ist, die rund 400 aufbereiteten Partien mit
-   Quellenangabe im Repo abzulegen, damit Bau und Offline-Betrieb nicht von der Quelle
-   abhängen. Das Gesamtarchiv kommt nie ins Repo.
-4. **Lizenz des Codes.** Ohne LICENSE-Datei behält sich der Urheber alle Rechte vor.
-   Vorschlag: MIT für den Code. Die Partien bleiben gemeinfrei, die Quellen werden genannt.
+1. **Spezifikation freigegeben.** Umsetzung danach ohne weitere Rückfragen bis zur
+   veröffentlichten Seite.
+2. **AlphaGo-Partien werden aufgenommen**, mit DeepMind als Quelle und ohne Kommentare.
+   Begründung: Züge sind Fakten, die geschützten Kommentare fehlen.
+3. **Die rund 400 aufbereiteten Partien liegen im Repository**, jede mit Quellenangabe
+   (`SO[]`). Das Gesamtarchiv kommt nie ins Repo.
+4. **Der Code steht unter der MIT-Lizenz.** Die Partien bleiben gemeinfrei, die Quellen
+   werden genannt.
+
+## 15. Technische Befunde aus der Vorabprüfung
+
+- `@sabaki/sgf` lädt beim Import `fs`, `iconv-lite` und `jschardet`. Im Browser-Bündel
+  werden diese drei per Vite-Alias auf eine leere Datei umgeleitet. Das spart rund
+  600 kB, und Node-Polyfills sind nicht nötig. Die App nutzt nur `parse(string)`.
+- `@sabaki/sgf` ist CommonJS: Import mit `import sgf from '@sabaki/sgf'`, nicht mit
+  benannten Importen.
+- `@sabaki/go-board`: `makeMove` liefert ein neues Brett, `set()` verändert das Brett
+  dagegen selbst. Die Ko-Sperre (`preventKo`) bleibt aus, weil sie auch nach einem Passen
+  greift und sonst falsche Fehler meldet. `tt` als Passen wird selbst auf `null`
+  umgesetzt.
+- `@sabaki/shudan` 1.8.0: `BoundedGoban` berechnet die Feldgröße aus `maxWidth` und
+  `maxHeight`, die ein `ResizeObserver` auf dem Container liefert. Holzoptik ist im CSS
+  enthalten.
+- Versionen: vite 8.3.8, preact 10.29.8, @preact/preset-vite 2.10.6, vitest 5.1.2,
+  jsdom 31.0.1, vite-plugin-pwa 2.0.0, typescript 7.0.2.
+- Die Partien des Archivs ohne Datum (AlphaGo-Selbstspiele) bekommen über die
+  Auswahlregel ein Ersatzdatum (`defaultDate`).

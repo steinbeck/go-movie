@@ -1,0 +1,131 @@
+{
+  "exclude": ["AlphaGo/**/*c.sgf"],
+  "displayNames": {
+    "Alphago": "AlphaGo",
+    "Master": "AlphaGo Master"
+  },
+  "collections": [
+    {
+      "id": "takagawa-honinbo",
+      "title": "Takagawa Kaku: neun Jahre Honinbo",
+      "blurb": "Takagawa verteidigte den Honinbo-Titel von 1952 bis 1960 mit ruhigem, ausgewogenem Spiel. Seine Partien gelten als ideal, um Gefühl für Balance und gute Form zu entwickeln.",
+      "include": [{ "glob": "Honinbo/Title/Hon-195*.sgf", "player": "Takagawa", "yearFrom": 1952 },
+                  { "glob": "Honinbo/Title/Hon-1960-*.sgf", "player": "Takagawa" }],
+      "limit": 50
+    },
+    {
+      "id": "sakata-honinbo",
+      "title": "Sakata Eio: das Rasiermesser",
+      "blurb": "Sakata hielt den Honinbo von 1961 bis 1967. Er war berühmt für scharfe Taktik und überraschende Rettungen scheinbar toter Gruppen.",
+      "include": [{ "glob": "Honinbo/Title/Hon-196*.sgf", "player": "Sakata" }],
+      "limit": 40
+    },
+    {
+      "id": "otake-ishida-meijin",
+      "title": "Otake und Ishida: Meijin der 1970er",
+      "blurb": "Otake Hideo stand für schöne, dicke Form, Ishida Yoshio für präzises Rechnen. Ihre Duelle um den neuen Meijin-Titel zeigen klassisches japanisches Go in Bestform.",
+      "include": [{ "glob": "Meijin/Title/Mei-197*.sgf", "player": "Otake" },
+                  { "glob": "Meijin/Title/Mei-197*.sgf", "player": "Ishida" }],
+      "limit": 25
+    },
+    {
+      "id": "takemiya-kosmisch",
+      "title": "Takemiya Masaki: kosmisches Go",
+      "blurb": "Takemiya baute riesige Einflusssphären in der Brettmitte statt Ecken zu sichern. Sein Stil zeigt, wie man in großen Flächen denkt.",
+      "include": [{ "glob": "Honinbo/Title/Hon-198*.sgf", "player": "Takemiya" },
+                  { "glob": "Meijin/Title/Mei-198*.sgf", "player": "Takemiya" }],
+      "limit": 25
+    },
+    {
+      "id": "kisei-1983",
+      "title": "Kisei 1983: Cho Chikun gegen Fujisawa Shuko",
+      "blurb": "Cho Chikun lag 0:3 zurück und gewann die nächsten vier Partien. Ein Lehrstück über Kampfgeist gegen den eigenwilligsten Strategen seiner Zeit.",
+      "include": [{ "glob": "Kisei/Title/Kis-1983-*.sgf" }]
+    },
+    {
+      "id": "cho-chikun-honinbo",
+      "title": "Cho Chikun: zehnmal Honinbo",
+      "blurb": "Von 1989 bis 1998 gewann Cho Chikun den Honinbo zehnmal in Folge. Er sichert früh Gebiet und lebt danach in jedem gegnerischen Einflussgebiet.",
+      "include": [{ "glob": "Honinbo/Title/Hon-19*.sgf", "player": "Cho Chikun", "yearFrom": 1989, "yearTo": 1998 }],
+      "limit": 30
+    },
+    {
+      "id": "nie-weiping-super-go",
+      "title": "Nie Weiping im China-Japan Super Go",
+      "blurb": "1985 schlug Nie Weiping als letzter chinesischer Spieler nacheinander die japanischen Spitzenleute. Diese Siege machten Go in China zum Volkssport.",
+      "include": [{ "glob": "CJSuperGo/CJSG-*.sgf", "player": "Nie Weiping" }],
+      "limit": 15
+    },
+    {
+      "id": "ing-cup-1989",
+      "title": "Cho Hunhyun und der erste Ing-Cup",
+      "blurb": "1989 gewann Cho Hunhyun die erste inoffizielle Weltmeisterschaft gegen Nie Weiping. Damit begann der Aufstieg des koreanischen Go.",
+      "include": [{ "glob": "Ing/01/*.sgf", "player": "Cho Hunhyun" }],
+      "limit": 10
+    },
+    {
+      "id": "lee-changho-finals",
+      "title": "Lee Changho: der Stein-Buddha",
+      "blurb": "Lee Changho dominierte die 1990er und frühen 2000er mit unerschütterlichem Gleichgewicht und dem genauesten Endspiel der Go-Geschichte. Hier seine Finals um Weltmeistertitel.",
+      "include": [{ "glob": "Samsung/*/F*.sgf", "player": "Lee Changho" },
+                  { "glob": "LG/*/F*.sgf", "player": "Lee Changho" },
+                  { "glob": "Fujitsu/*/F*.sgf", "player": "Lee Changho" },
+                  { "glob": "Chunlan/*/F*.sgf", "player": "Lee Changho" },
+                  { "glob": "Ing/*/*.sgf", "player": "Lee Changho", "finalsOnly": true }],
+      "limit": 30
+    },
+    {
+      "id": "lee-sedol-finals",
+      "title": "Lee Sedol: Kampfgeist",
+      "blurb": "Lee Sedol suchte den Kampf in jeder Ecke und fand Züge, die niemand sonst sah. Seine Weltmeisterschafts-Finals bis 2015.",
+      "include": [{ "glob": "Samsung/*/F*.sgf", "player": "Lee Sedol", "yearTo": 2015 },
+                  { "glob": "LG/*/F*.sgf", "player": "Lee Sedol", "yearTo": 2015 },
+                  { "glob": "Fujitsu/*/F*.sgf", "player": "Lee Sedol", "yearTo": 2015 },
+                  { "glob": "Chunlan/*/F*.sgf", "player": "Lee Sedol", "yearTo": 2015 },
+                  { "glob": "Ing/*/*.sgf", "player": "Lee Sedol", "yearTo": 2015, "finalsOnly": true }],
+      "limit": 30
+    },
+    {
+      "id": "alphago-matches",
+      "title": "AlphaGo gegen Fan Hui, Lee Sedol und Ke Jie",
+      "blurb": "Die Matches, mit denen eine KI die besten Menschen schlug, darunter Zug 37 in Partie 2 und Lee Sedols „Gottes Zug“ 78 in Partie 4.",
+      "include": [{ "glob": "AlphaGo/FanHui/*.sgf" },
+                  { "glob": "AlphaGo/LeeSedol/*.sgf" },
+                  { "glob": "AlphaGo/May2017/*.sgf", "player": "Ke Jie" }]
+    },
+    {
+      "id": "alphago-master",
+      "title": "AlphaGo Master: 60 Siege online",
+      "blurb": "Zum Jahreswechsel 2016/17 gewann ein unbekannter Account namens „Master“ 60 Schnellpartien gegen die Weltspitze. Er stellte die Eröffnungslehre auf den Kopf.",
+      "include": [{ "glob": "AlphaGo/NewYear2017/*.sgf" }],
+      "limit": 40
+    },
+    {
+      "id": "alphago-selfplay",
+      "title": "AlphaGo gegen sich selbst",
+      "blurb": "Partien, die AlphaGo und AlphaGo Zero gegeneinander spielten. Reiner KI-Stil ohne menschliche Vorbilder.",
+      "include": [{ "glob": "AlphaGo/selfplay2/*.sgf", "defaultDate": "2017-05-27" },
+                  { "glob": "AlphaGo/Nature2017/AlphaGo_Zero_40_block_vs_AlphaGo_Master/*.sgf", "defaultDate": "2017-10-19" }],
+      "limit": 30
+    },
+    {
+      "id": "weltspitze-heute",
+      "title": "Shin Jinseo und die Weltspitze",
+      "blurb": "Weltmeisterschafts-Finals seit 2016: Ke Jie, Park Junghwan, Shin Jinseo und die Generation, die mit KI trainiert.",
+      "include": [{ "glob": "Samsung/*/F*.sgf", "yearFrom": 2016 },
+                  { "glob": "LG/*/F*.sgf", "yearFrom": 2016 },
+                  { "glob": "Chunlan/*/F*.sgf", "yearFrom": 2016 },
+                  { "glob": "Ing/*/*.sgf", "yearFrom": 2016, "finalsOnly": true }],
+      "limit": 40
+    },
+    {
+      "id": "japan-heute",
+      "title": "Japans Titelkämpfe heute",
+      "blurb": "Iyama Yuta, Ichiriki Ryo und Shibano Toramaru in den großen japanischen Titelkämpfen seit 2016.",
+      "include": [{ "glob": "Honinbo/Title/*.sgf", "yearFrom": 2016 },
+                  { "glob": "Meijin/Title/*.sgf", "yearFrom": 2016 },
+                  { "glob": "Kisei/Title/*.sgf", "yearFrom": 2016 }],
+      "limit": 30
+    }
+  ]
+}

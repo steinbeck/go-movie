@@ -8,7 +8,7 @@ Form und Spielfluss durch Wiederholung ein.
 
 ## Was die App kann
 
-- 404 Partien von 1952 bis 2026 in 15 thematischen Sammlungen, dazu eine durchsuchbare
+- 405 Partien von 1952 bis 2026 in 15 thematischen Sammlungen, dazu eine durchsuchbare
   Gesamtliste mit Filtern und Zufallspartie.
 - Wiedergabe mit 0,25 bis 10 Sekunden pro Zug, Dauerschleife, Steinklang, Markierung des
   letzten Zugs, Schieberegler, Tastaturkürzel.

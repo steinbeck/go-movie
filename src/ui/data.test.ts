@@ -25,6 +25,13 @@ describe('loadGameText', () => {
     expect(fetchFn).toHaveBeenCalledWith(`${import.meta.env.BASE_URL}games/x-1.sgf`);
   });
 
+  it('erkennt eine unbekannte Partie auch, wenn der Server die Startseite statt 404 liefert', async () => {
+    const fetchFn = vi.fn(async () => new Response('<!doctype html><html></html>', { status: 200, headers: { 'content-type': 'text/html' } }));
+    await expect(loadGameText('gibt-es-nicht', fetchFn as unknown as typeof fetch)).rejects.toThrow(
+      'Diese Partie gibt es in der Sammlung nicht',
+    );
+  });
+
   it('meldet eine unbekannte Partie verständlich', async () => {
     const fetchFn = vi.fn(async () => new Response('', { status: 404 }));
     await expect(loadGameText('gibt-es-nicht', fetchFn as unknown as typeof fetch)).rejects.toThrow(

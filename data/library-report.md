@@ -1,10 +1,10 @@
 # Bibliotheksbericht
 
-Erzeugt von `npm run build-library`. Partien gesamt: **404**.
+Erzeugt von `npm run build-library`. Partien gesamt: **405**.
 
 | Sammlung | Partien |
 |---|---|
-| Takagawa Kaku: neun Jahre Honinbo | 50 |
+| Takagawa Kaku: neun Jahre Honinbo | 51 |
 | Sakata Eio: das Rasiermesser | 40 |
 | Otake und Ishida: Meijin der 1970er | 20 |
 | Takemiya Masaki: kosmisches Go | 25 |

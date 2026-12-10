@@ -11,6 +11,8 @@ interface Props {
 }
 
 export function GameInfo({ meta, state, position }: Props) {
+  const year = /^\d{4}/.exec(meta.date ?? '')?.[0];
+  const headline = [eventLabel(meta.event, meta.round), year].filter(Boolean).join(' · ');
   const facts = [formatDate(meta.date), meta.place].filter(Boolean).join(' · ');
   const terms = [
     meta.komi !== undefined ? `Komi ${formatNumber(meta.komi)}` : '',
@@ -32,13 +34,15 @@ export function GameInfo({ meta, state, position }: Props) {
         {meta.white.rank && <span class="rank">{meta.white.rank}</span>}
         <span class="caps" title="Von Weiß gefangene Steine">{position.capturedByWhite} gefangen</span>
       </div>
-      {meta.event && <p class="facts">{eventLabel(meta.event, meta.round)}</p>}
-      {facts && <p class="facts">{facts}</p>}
-      {terms && <p class="facts">{terms}</p>}
-      <p class="result">{describeResult(meta.result)}</p>
-      <p class="move-counter" aria-live="off">
-        Zug <strong>{state.index}</strong> / {state.total}
-      </p>
+      {headline && <p class="facts">{headline}</p>}
+      {facts && <p class="facts secondary">{facts}</p>}
+      {terms && <p class="facts secondary">{terms}</p>}
+      <div class="result-row">
+        <p class="result">{describeResult(meta.result)}</p>
+        <p class="move-counter" aria-live="off">
+          Zug <strong>{state.index}</strong> / {state.total}
+        </p>
+      </div>
     </section>
   );
 }

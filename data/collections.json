@@ -11,7 +11,7 @@
       "blurb": "Takagawa verteidigte den Honinbo-Titel von 1952 bis 1960 mit ruhigem, ausgewogenem Spiel. Seine Partien gelten als ideal, um Gefühl für Balance und gute Form zu entwickeln.",
       "include": [{ "glob": "Honinbo/Title/Hon-195*.sgf", "player": "Takagawa", "yearFrom": 1952 },
                   { "glob": "Honinbo/Title/Hon-1960-*.sgf", "player": "Takagawa" }],
-      "limit": 50
+      "limit": 60
     },
     {
       "id": "sakata-honinbo",

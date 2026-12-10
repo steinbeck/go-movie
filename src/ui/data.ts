@@ -15,7 +15,10 @@ export async function loadLibrary(fetchFn: typeof fetch = fetch): Promise<Librar
 
 export async function loadGameText(id: string, fetchFn: typeof fetch = fetch): Promise<string> {
   const response = await fetchFn(`${base}games/${encodeURIComponent(id)}.sgf`);
-  if (response.status === 404) throw new Error('Diese Partie gibt es in der Sammlung nicht.');
+  const notFound = new Error('Diese Partie gibt es in der Sammlung nicht.');
+  if (response.status === 404) throw notFound;
   if (!response.ok) throw new Error('Die Partie konnte nicht geladen werden. Bitte prüfe die Verbindung.');
+  // manche Server liefern für unbekannte Pfade die Startseite statt 404
+  if (response.headers.get('content-type')?.includes('text/html')) throw notFound;
   return response.text();
 }

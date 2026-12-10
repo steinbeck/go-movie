@@ -56,8 +56,11 @@ export function matchesRule(path: string, entry: EntryLike, rule: Rule): boolean
   return true;
 }
 
-/** Bei Überzahl die neuesten behalten; Ergebnis chronologisch */
+/** Bei Überzahl gleichmäßig über den Zeitraum verteilt auswählen; Ergebnis chronologisch */
 export function applyLimit<T extends { path: string; entry: EntryLike }>(items: readonly T[], limit?: number): T[] {
   const sorted = [...items].sort((a, b) => a.entry.date.localeCompare(b.entry.date) || a.path.localeCompare(b.path));
-  return limit === undefined ? sorted : sorted.slice(Math.max(0, sorted.length - limit));
+  if (limit === undefined || sorted.length <= limit) return sorted;
+  if (limit <= 1) return sorted.slice(0, Math.max(0, limit));
+  const step = (sorted.length - 1) / (limit - 1);
+  return Array.from({ length: limit }, (_, i) => sorted[Math.round(i * step)]);
 }

@@ -173,7 +173,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .toggle.on { color: var(--fg); border-color: var(--accent); background: var(--accent-soft); }
 
-@media (orientation: landscape) and (min-width: 700px) {
+@media (orientation: landscape) and (min-width: 520px) {
   .player { grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem); grid-template-rows: auto minmax(0, 1fr); }
   .player-top { grid-column: 1 / -1; }
   .board-area { grid-row: 2; grid-column: 1; padding: 8px 12px 12px; }
@@ -198,4 +198,12 @@ kbd { font-family: ui-monospace, Menlo, monospace; font-size: 0.85em; border: 1p
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
+}
+
+/* Telefon quer: schmalere Seitenleiste, Nebenangaben weglassen */
+@media (orientation: landscape) and (max-height: 500px) {
+  .player { grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem); }
+  .facts.secondary { display: none; }
+  .side { gap: 0.5rem; padding-top: 0.4rem; }
+  .controls { gap: 0.4rem; }
 }

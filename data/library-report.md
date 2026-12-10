@@ -1,6 +1,6 @@
 # Bibliotheksbericht
 
-Erzeugt von `npm run build-library`. Partien gesamt: **405**.
+Erzeugt von `npm run build-library`. Partien gesamt: **401**.
 
 | Sammlung | Partien |
 |---|---|
@@ -10,8 +10,8 @@ Erzeugt von `npm run build-library`. Partien gesamt: **405**.
 | Takemiya Masaki: kosmisches Go | 25 |
 | Kisei 1983: Cho Chikun gegen Fujisawa Shuko | 7 |
 | Cho Chikun: zehnmal Honinbo | 30 |
-| Nie Weiping im China-Japan Super Go | 15 |
-| Cho Hunhyun und der erste Ing-Cup | 10 |
+| Nie Weiping im China-Japan Super Go | 12 |
+| Cho Hunhyun und der erste Ing-Cup | 9 |
 | Lee Changho: der Stein-Buddha | 30 |
 | Lee Sedol: Kampfgeist | 30 |
 | AlphaGo gegen Fan Hui, Lee Sedol und Ke Jie | 13 |

@@ -56,9 +56,22 @@ describe('matchesRule', () => {
 });
 
 describe('applyLimit', () => {
-  it('behält die neuesten Partien und gibt sie chronologisch zurück', () => {
-    const items = [2001, 1999, 2005, 2003].map((year) => ({ path: String(year), entry: entry('a', 'b', year) }));
-    expect(applyLimit(items, 2).map((i) => i.entry.year)).toEqual([2003, 2005]);
-    expect(applyLimit(items).map((i) => i.entry.year)).toEqual([1999, 2001, 2003, 2005]);
+  const items = (years: number[]) => years.map((year, i) => ({ path: `${year}-${i}`, entry: entry('a', 'b', year) }));
+
+  it('gibt ohne Obergrenze alles chronologisch zurück', () => {
+    expect(applyLimit(items([2001, 1999, 2005, 2003])).map((i) => i.entry.year)).toEqual([1999, 2001, 2003, 2005]);
+  });
+
+  it('verteilt die Auswahl bei Überzahl gleichmäßig über den ganzen Zeitraum', () => {
+    const years = [1989, 1989, 1990, 1990, 1991, 1991, 1992, 1992, 1993, 1993, 1994, 1994, 1995, 1995, 1996, 1996, 1997, 1997, 1998, 1998];
+    const chosen = applyLimit(items(years), 5).map((i) => i.entry.year);
+    expect(chosen).toHaveLength(5);
+    expect(chosen[0]).toBe(1989);
+    expect(chosen[4]).toBe(1998);
+    expect(new Set(chosen).size).toBe(5);
+  });
+
+  it('nimmt bei Obergrenze 1 die erste Partie', () => {
+    expect(applyLimit(items([2003, 2001]), 1).map((i) => i.entry.year)).toEqual([2001]);
   });
 });

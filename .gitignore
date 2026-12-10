@@ -1,0 +1,22 @@
+# Abhängigkeiten und Build
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.tsbuildinfo
+
+# Partienarchive und Rohdaten nie ins Repo (liegen in ../go-movie-data/)
+raw/
+*.7z
+*.tgz
+*.tar.gz
+*.zip
+
+# Lokales
+.DS_Store
+.env
+.env.*
+*.log
+*.pid
+.vscode/
+.idea/

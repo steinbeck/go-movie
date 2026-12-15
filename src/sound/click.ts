@@ -1,3 +1,5 @@
+import { renderStoneClick } from './stoneSample.ts';
+
 export interface ClickSound {
   /** call from a gesture handler; iOS only allows audio after the user touches the page */
   unlock(): void;
@@ -13,10 +15,13 @@ export function getClickSound(): ClickSound {
   return shared;
 }
 
-/** Stone click from the Web Audio API: a bright attack (noise) plus a dull body (sine) */
+// a few slightly different clicks, picked at random, so a fast game does not sound like a machine
+const VARIANTS = 6;
+
+/** Stone click from the Web Audio API: a clear, bright click of a shell stone on wood */
 export function createClickSound(): ClickSound {
   let ctx: AudioContext | null = null;
-  let noise: AudioBuffer | null = null;
+  let clicks: AudioBuffer[] | null = null;
 
   function context(): AudioContext | null {
     if (typeof window === 'undefined') return null;
@@ -34,14 +39,15 @@ export function createClickSound(): ClickSound {
     return ctx;
   }
 
-  function noiseBuffer(c: AudioContext): AudioBuffer {
-    if (noise) return noise;
-    const length = Math.ceil(c.sampleRate * 0.05);
-    const buffer = c.createBuffer(1, length, c.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 6;
-    noise = buffer;
-    return buffer;
+  function clickBuffers(c: AudioContext): AudioBuffer[] {
+    if (clicks) return clicks;
+    clicks = Array.from({ length: VARIANTS }, () => {
+      const samples = renderStoneClick(c.sampleRate);
+      const buffer = c.createBuffer(1, samples.length, c.sampleRate);
+      buffer.getChannelData(0).set(samples);
+      return buffer;
+    });
+    return clicks;
   }
 
   return {
@@ -51,29 +57,13 @@ export function createClickSound(): ClickSound {
     play(volume = 1) {
       const c = context();
       if (!c || c.state !== 'running') return;
-      const now = c.currentTime;
-
+      const variants = clickBuffers(c);
       const source = c.createBufferSource();
-      source.buffer = noiseBuffer(c);
-      const band = c.createBiquadFilter();
-      band.type = 'bandpass';
-      band.frequency.value = 2400;
-      band.Q.value = 0.9;
-      const click = c.createGain();
-      click.gain.value = 0.55 * volume;
-      source.connect(band).connect(click).connect(c.destination);
-      source.start(now);
-
-      const body = c.createOscillator();
-      body.type = 'sine';
-      body.frequency.setValueAtTime(190, now);
-      body.frequency.exponentialRampToValueAtTime(90, now + 0.08);
-      const thump = c.createGain();
-      thump.gain.setValueAtTime(0.35 * volume, now);
-      thump.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-      body.connect(thump).connect(c.destination);
-      body.start(now);
-      body.stop(now + 0.1);
+      source.buffer = variants[Math.floor(Math.random() * variants.length)];
+      const gain = c.createGain();
+      gain.gain.value = 0.7 * volume;
+      source.connect(gain).connect(c.destination);
+      source.start();
     },
   };
 }

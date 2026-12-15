@@ -197,9 +197,13 @@ phases can be tested without waiting.
 ### Board and sound
 - Shudan draws the board with a wood look and marks the last move. We hide the
   coordinates at the edge to keep the board calm.
-- Sound: a short noise burst through a band-pass filter via the Web Audio API. The audio
-  context is unlocked on the first tap on play, as iOS requires. Below about 0.3 s per
-  move the sound stays on but becomes quieter.
+- Sound: a clear, bright click of a shell stone on wood, rendered in the browser
+  (`src/sound/stoneSample.ts`): a strike of about a millisecond excites four short board
+  resonances between roughly 1.2 and 4.7 kHz, with no bass; six slightly different
+  variants are picked at random. (Changed on 2026-12-15; the first version also had a
+  low "thump" and sounded like a punch bag.) The audio context is unlocked on the first
+  tap on play, as iOS requires. Below about 0.3 s per move the sound stays on but becomes
+  quieter.
 
 ## 5. Views and routes
 

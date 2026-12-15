@@ -1,4 +1,4 @@
-// Lädt Brouwers Archiv nach ../go-movie-data/ und entpackt es in den Cache.
+// Downloads Brouwer's archive to ../go-movie-data/ and unpacks it into the cache.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -22,18 +22,18 @@ function writeInfo(bytes: Uint8Array, downloadedAt: string) {
 }
 
 if (force || !existsSync(archive)) {
-  console.log(`Lade ${ARCHIVE_URL} …`);
+  console.log(`Downloading ${ARCHIVE_URL} …`);
   const response = await fetch(ARCHIVE_URL);
   if (!response.ok) {
-    console.error(`Download fehlgeschlagen: HTTP ${response.status}`);
+    console.error(`Download failed: HTTP ${response.status}`);
     process.exit(1);
   }
   const bytes = new Uint8Array(await response.arrayBuffer());
   writeFileSync(archive, bytes);
   writeInfo(bytes, new Date().toISOString());
-  console.log(`Gespeichert: ${archive} (${(bytes.length / 1e6).toFixed(1)} MB)`);
+  console.log(`Saved: ${archive} (${(bytes.length / 1e6).toFixed(1)} MB)`);
 } else {
-  console.log(`Archiv vorhanden: ${archive}`);
+  console.log(`Archive present: ${archive}`);
   if (!existsSync(infoFile)) writeInfo(readFileSync(archive), statSync(archive).mtime.toISOString());
 }
 
@@ -41,15 +41,15 @@ const root = archiveRoot();
 if (force || !existsSync(root)) {
   const out = join(cacheDir(), 'x');
   mkdirSync(out, { recursive: true });
-  // 7zz meldet einen ignorierten Link im Archiv mit Status ≠ 0; entscheidend ist, ob games/ entstanden ist
+  // 7zz exits non-zero because it skips one link in the archive; what matters is whether games/ exists
   const result = spawnSync('7zz', ['x', '-y', archive, `-o${out}`], { stdio: ['ignore', 'ignore', 'inherit'] });
   if (result.error) {
-    console.error('7zz nicht gefunden. Installieren mit: brew install sevenzip');
+    console.error('7zz not found. Install it with: brew install sevenzip');
     process.exit(1);
   }
   if (!existsSync(root)) {
-    console.error(`Entpacken fehlgeschlagen (Status ${result.status})`);
+    console.error(`Unpacking failed (status ${result.status})`);
     process.exit(1);
   }
 }
-console.log(`Archiv entpackt unter ${root}`);
+console.log(`Archive unpacked at ${root}`);

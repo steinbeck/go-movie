@@ -1,10 +1,12 @@
+import type { LocalizedText } from '../i18n/lang.ts';
+
 export interface IndexEntry {
   id: string;
   black: string;
   blackRank?: string;
   white: string;
   whiteRank?: string;
-  /** JJJJ, JJJJ-MM oder JJJJ-MM-TT */
+  /** YYYY, YYYY-MM or YYYY-MM-DD */
   date: string;
   year: number;
   event?: string;
@@ -20,8 +22,8 @@ export interface IndexEntry {
 
 export interface Collection {
   id: string;
-  title: string;
-  blurb: string;
+  title: LocalizedText;
+  blurb: LocalizedText;
   games: string[];
 }
 

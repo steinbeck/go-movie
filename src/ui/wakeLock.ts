@@ -3,7 +3,7 @@ export interface WakeLockControl {
   destroy(): void;
 }
 
-/** Hält den Bildschirm an, solange gewünscht; fehlende Unterstützung oder Ablehnung werden ignoriert. */
+/** Keeps the screen on while wanted; missing support or refusal is ignored. */
 export function createWakeLock(): WakeLockControl {
   const supported = typeof navigator !== 'undefined' && 'wakeLock' in navigator;
   let sentinel: WakeLockSentinel | null = null;
@@ -21,7 +21,7 @@ export function createWakeLock(): WakeLockControl {
       if (wanted) sentinel = s;
       else void s.release().catch(() => undefined);
     } catch {
-      // abgelehnt, z.B. im Stromsparmodus
+      // refused, e.g. in low-power mode
     } finally {
       pending = false;
     }

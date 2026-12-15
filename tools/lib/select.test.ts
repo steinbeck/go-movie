@@ -24,7 +24,7 @@ const entry = (black: string, white: string, year: number, round?: string) => ({
 });
 
 describe('candidatePaths', () => {
-  it('verbindet Muster und ausdrückliche Dateien, Ausschlüsse greifen', () => {
+  it('combines patterns and explicit files; exclusions apply', () => {
     const exclude = [globToRegExp('AlphaGo/**/*c.sgf')];
     expect(candidatePaths({ glob: 'AlphaGo/LeeSedol/*.sgf' }, PATHS, exclude)).toEqual(['AlphaGo/LeeSedol/1.sgf']);
     expect(candidatePaths({ glob: 'Samsung/*/F*.sgf', files: ['Ing/01/13.sgf'] }, PATHS, exclude)).toEqual([
@@ -36,7 +36,7 @@ describe('candidatePaths', () => {
 });
 
 describe('isFinal', () => {
-  it('erkennt Finals am Dateinamen oder an der Runde', () => {
+  it('recognises finals by file name or round', () => {
     expect(isFinal('Samsung/27/F1.sgf', undefined)).toBe(true);
     expect(isFinal('Ing/01/13.sgf', 'Final 1')).toBe(true);
     expect(isFinal('Ing/01/10.sgf', 'Semi-final 1')).toBe(false);
@@ -45,7 +45,7 @@ describe('isFinal', () => {
 });
 
 describe('matchesRule', () => {
-  it('prüft Spieler (akzenttolerant), Jahre und Finals', () => {
+  it('checks player (accent-insensitive), years and finals', () => {
     const e = entry('Lee Changho', 'Cho Hunhyun', 1996, 'Final 2');
     expect(involves(e, 'lee changho')).toBe(true);
     expect(matchesRule('Ing/03/F2.sgf', e, { player: 'Cho Hunhyun', yearFrom: 1990, yearTo: 1999, finalsOnly: true })).toBe(true);
@@ -58,11 +58,11 @@ describe('matchesRule', () => {
 describe('applyLimit', () => {
   const items = (years: number[]) => years.map((year, i) => ({ path: `${year}-${i}`, entry: entry('a', 'b', year) }));
 
-  it('gibt ohne Obergrenze alles chronologisch zurück', () => {
+  it('returns everything chronologically without a limit', () => {
     expect(applyLimit(items([2001, 1999, 2005, 2003])).map((i) => i.entry.year)).toEqual([1999, 2001, 2003, 2005]);
   });
 
-  it('verteilt die Auswahl bei Überzahl gleichmäßig über den ganzen Zeitraum', () => {
+  it('spreads the selection evenly over the whole period when there are too many', () => {
     const years = [1989, 1989, 1990, 1990, 1991, 1991, 1992, 1992, 1993, 1993, 1994, 1994, 1995, 1995, 1996, 1996, 1997, 1997, 1998, 1998];
     const chosen = applyLimit(items(years), 5).map((i) => i.entry.year);
     expect(chosen).toHaveLength(5);
@@ -71,7 +71,7 @@ describe('applyLimit', () => {
     expect(new Set(chosen).size).toBe(5);
   });
 
-  it('nimmt bei Obergrenze 1 die erste Partie', () => {
+  it('takes the first game with a limit of 1', () => {
     expect(applyLimit(items([2003, 2001]), 1).map((i) => i.entry.year)).toEqual([2001]);
   });
 });

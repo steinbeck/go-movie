@@ -6,7 +6,7 @@ afterEach(() => {
 });
 
 describe('createStore', () => {
-  it('liefert Standardwerte bei leerem Speicher', () => {
+  it('returns defaults for an empty store', () => {
     const store = createStore(memoryBackend());
     expect(store.getPrefs()).toEqual(DEFAULT_PREFS);
     expect(store.getFavorites().size).toBe(0);
@@ -14,7 +14,7 @@ describe('createStore', () => {
     expect(store.getLast()).toBeNull();
   });
 
-  it('speichert Einstellungen, Favoriten, gesehen und die letzte Partie', () => {
+  it('keeps preferences, favourites, seen games and the last game', () => {
     const kv = memoryBackend();
     const store = createStore(kv);
     store.setPrefs({ speedMs: 800, sound: false });
@@ -31,9 +31,9 @@ describe('createStore', () => {
     expect(again.getLast()).toEqual({ id: 'c', index: 42 });
   });
 
-  it('ignoriert kaputte oder unpassende Einträge', () => {
+  it('ignores broken or unexpected entries', () => {
     const kv = memoryBackend();
-    kv.set('go-movie:v1:prefs', '{kaputt');
+    kv.set('go-movie:v1:prefs', '{broken');
     kv.set('go-movie:v1:favorites', '{"a":1}');
     kv.set('go-movie:v1:last', '{"id":5}');
     kv.set('go-movie:v1:seen', '["a", 3, "b"]');
@@ -44,21 +44,34 @@ describe('createStore', () => {
     expect([...store.getSeen()]).toEqual(['a', 'b']);
   });
 
-  it('begrenzt ein gespeichertes Tempo', () => {
+  it('clamps a stored speed', () => {
     const kv = memoryBackend();
     kv.set('go-movie:v1:prefs', '{"speedMs": 5}');
     expect(createStore(kv).getPrefs().speedMs).toBe(250);
   });
+
+  it('uses English until another language is chosen, and remembers the choice', () => {
+    const kv = memoryBackend();
+    expect(createStore(kv).getLang()).toBe('en');
+    createStore(kv).setLang('de');
+    expect(createStore(kv).getLang()).toBe('de');
+  });
+
+  it('falls back to English for an unknown stored language', () => {
+    const kv = memoryBackend();
+    kv.set('go-movie:v1:lang', '"fr"');
+    expect(createStore(kv).getLang()).toBe('en');
+  });
 });
 
 describe('browserBackend', () => {
-  it('funktioniert weiter, wenn localStorage Fehler wirft', () => {
+  it('keeps working when localStorage throws', () => {
     const throwing = {
       getItem: () => {
-        throw new Error('gesperrt');
+        throw new Error('blocked');
       },
       setItem: () => {
-        throw new Error('gesperrt');
+        throw new Error('blocked');
       },
     };
     vi.stubGlobal('window', { localStorage: throwing });
@@ -67,7 +80,7 @@ describe('browserBackend', () => {
     expect(store.getFavorites().has('x')).toBe(true);
   });
 
-  it('funktioniert ohne window (z.B. beim Vorrendern)', () => {
+  it('works without window (e.g. when pre-rendering)', () => {
     const store = createStore(browserBackend());
     store.markSeen('y');
     expect(store.getSeen().has('y')).toBe(true);

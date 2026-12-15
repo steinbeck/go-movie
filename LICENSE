@@ -20,6 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Die Partiedaten unter public/games/ stammen aus Andries Brouwers gemeinfreiem
-Archiv (https://homepages.cwi.nl/~aeb/go/games/) bzw. von DeepMind (AlphaGo)
-und fallen nicht unter diese Lizenz; die Quelle steht in jeder Datei (SO[]).
+The game records under public/games/ come from Andries Brouwer's public-domain
+archive (https://homepages.cwi.nl/~aeb/go/games/) or from DeepMind (AlphaGo)
+and are not covered by this licence; each file names its source (SO[]).

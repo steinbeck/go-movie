@@ -1,5 +1,5 @@
 export interface ClickSound {
-  /** im Klick-Handler aufrufen; iOS gibt Audio erst nach einer Berührung frei */
+  /** call from a gesture handler; iOS only allows audio after the user touches the page */
   unlock(): void;
   play(volume?: number): void;
 }
@@ -13,7 +13,7 @@ export function getClickSound(): ClickSound {
   return shared;
 }
 
-/** Steinklang aus der Web Audio API: heller Anschlag (Rauschen) plus dumpfer Körper (Sinus) */
+/** Stone click from the Web Audio API: a bright attack (noise) plus a dull body (sine) */
 export function createClickSound(): ClickSound {
   let ctx: AudioContext | null = null;
   let noise: AudioBuffer | null = null;

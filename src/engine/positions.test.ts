@@ -14,7 +14,7 @@ const B = (x: number, y: number): Move => ({ color: 'B', vertex: [x, y] });
 const W = (x: number, y: number): Move => ({ color: 'W', vertex: [x, y] });
 
 describe('buildPositions', () => {
-  it('beginnt mit leerem Brett und legt pro Zug eine Stellung an', () => {
+  it('starts with an empty board and adds one position per move', () => {
     const positions = buildPositions(record([B(15, 3), W(3, 3)]));
     expect(positions).toHaveLength(3);
     expect(positions[0].signMap.flat().every((s) => s === 0)).toBe(true);
@@ -25,14 +25,14 @@ describe('buildPositions', () => {
     expect(positions[2].signMap[3][15]).toBe(1);
   });
 
-  it('zeigt Vorgabesteine in Stellung 0, und Weiß darf zuerst ziehen', () => {
+  it('shows handicap stones in position 0, and White may move first', () => {
     const positions = buildPositions(record([W(16, 3)], [[3, 3], [15, 15]]));
     expect(positions[0].signMap[3][3]).toBe(1);
     expect(positions[0].signMap[15][15]).toBe(1);
     expect(positions[1].signMap[3][16]).toBe(-1);
   });
 
-  it('entfernt geschlagene Steine und zählt Gefangene', () => {
+  it('removes captured stones and counts prisoners', () => {
     const positions = buildPositions(record([B(1, 0), W(10, 10), B(0, 1)], [], [[0, 0]]));
     const last = positions[3];
     expect(last.signMap[0][0]).toBe(0);
@@ -40,14 +40,14 @@ describe('buildPositions', () => {
     expect(last.capturedByWhite).toBe(0);
   });
 
-  it('übernimmt beim Passen die Stellung und markiert das Passen', () => {
+  it('keeps the position on a pass and marks the pass', () => {
     const positions = buildPositions(record([B(3, 3), { color: 'W', vertex: null }]));
     expect(positions[2].pass).toBe(true);
     expect(positions[2].lastMove).toBeNull();
     expect(positions[2].signMap).toEqual(positions[1].signMap);
   });
 
-  it('erlaubt das Zurückschlagen im Ko nach Zügen anderswo', () => {
+  it('allows retaking a ko after moves elsewhere', () => {
     const black: Vertex[] = [[1, 0], [0, 1], [1, 2]];
     const white: Vertex[] = [[2, 0], [1, 1], [3, 1], [2, 2]];
     const positions = buildPositions(record([B(2, 1), W(10, 10), B(12, 12), W(1, 1)], black, white));
@@ -58,12 +58,12 @@ describe('buildPositions', () => {
     expect(last.capturedByWhite).toBe(1);
   });
 
-  it('verändert frühere Stellungen nicht', () => {
+  it('does not change earlier positions', () => {
     const positions = buildPositions(record([B(3, 3), W(4, 4)]));
     expect(positions[1].signMap[4][4]).toBe(0);
   });
 
-  it('wirft IllegalMoveError beim Setzen auf ein besetztes Feld', () => {
+  it('throws IllegalMoveError when playing on an occupied point', () => {
     try {
       buildPositions(record([B(3, 3), W(3, 3)]));
       expect.unreachable();

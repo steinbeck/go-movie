@@ -32,7 +32,7 @@ function onBoard([x, y]: Vertex, size: number): boolean {
 function toVertex(value: string, size: number): Vertex | null {
   if (value === '' || (value === 'tt' && size <= 19)) return null;
   const vertex = sgf.parseVertex(value) as Vertex;
-  if (!onBoard(vertex, size)) throw new GameParseError(`Ungültige Koordinate „${value}“`);
+  if (!onBoard(vertex, size)) throw new GameParseError(`Invalid coordinate "${value}"`);
   return vertex;
 }
 
@@ -40,30 +40,30 @@ function setupVertices(values: string[] | undefined, size: number): Vertex[] {
   if (!values) return [];
   const vertices = values.flatMap((v) => sgf.parseCompressedVertices(v)) as Vertex[];
   for (const vertex of vertices) {
-    if (!onBoard(vertex, size)) throw new GameParseError('Vorgabestein außerhalb des Bretts');
+    if (!onBoard(vertex, size)) throw new GameParseError('Handicap stone outside the board');
   }
   return vertices;
 }
 
 export function parseGame(text: string): GameRecord {
-  // @sabaki/sgf liefert auch für beliebigen Text einen leeren Wurzelknoten
-  if (!/\(\s*;/.test(text)) throw new GameParseError('Die Datei enthält keine Partie');
+  // @sabaki/sgf returns an empty root node even for arbitrary text
+  if (!/\(\s*;/.test(text)) throw new GameParseError('The file contains no game');
   let roots: SgfNode[];
   try {
     roots = sgf.parse(text) as unknown as SgfNode[];
   } catch (e) {
-    throw new GameParseError(`SGF nicht lesbar: ${(e as Error).message}`);
+    throw new GameParseError(`Unreadable SGF: ${(e as Error).message}`);
   }
   const root = roots[0];
-  if (!root) throw new GameParseError('Die Datei enthält keine Partie');
+  if (!root) throw new GameParseError('The file contains no game');
 
   const data = root.data;
   const sizeRaw = first(data, 'SZ');
   if (sizeRaw !== undefined && !/^\d+$/.test(sizeRaw)) {
-    throw new GameParseError(`Brettgröße „${sizeRaw}“ wird nicht unterstützt`);
+    throw new GameParseError(`Board size "${sizeRaw}" is not supported`);
   }
   const size = sizeRaw === undefined ? 19 : Number.parseInt(sizeRaw, 10);
-  if (size < 2 || size > 25) throw new GameParseError(`Brettgröße „${sizeRaw}“ wird nicht unterstützt`);
+  if (size < 2 || size > 25) throw new GameParseError(`Board size "${sizeRaw}" is not supported`);
 
   const moves: Move[] = [];
   for (let node: SgfNode | undefined = root; node; node = node.children[0]) {
@@ -79,8 +79,8 @@ export function parseGame(text: string): GameRecord {
     setup: { black: setupVertices(data.AB, size), white: setupVertices(data.AW, size) },
     moves,
     meta: {
-      black: { name: first(data, 'PB') ?? 'Schwarz', rank: first(data, 'BR') },
-      white: { name: first(data, 'PW') ?? 'Weiß', rank: first(data, 'WR') },
+      black: { name: first(data, 'PB') ?? 'Black', rank: first(data, 'BR') },
+      white: { name: first(data, 'PW') ?? 'White', rank: first(data, 'WR') },
       date: first(data, 'DT') ?? first(data, 'DTX'),
       event: first(data, 'EV'),
       round: first(data, 'RO'),

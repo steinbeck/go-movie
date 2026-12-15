@@ -1,4 +1,5 @@
 import { fold } from '../../src/library/filter.ts';
+import type { LocalizedText } from '../../src/i18n/lang.ts';
 import type { IndexEntry } from '../../src/library/types.ts';
 import { globToRegExp } from './glob.ts';
 
@@ -14,8 +15,8 @@ export interface Rule {
 
 export interface CollectionRule {
   id: string;
-  title: string;
-  blurb: string;
+  title: LocalizedText;
+  blurb: LocalizedText;
   include: Rule[];
   limit?: number;
 }
@@ -56,7 +57,7 @@ export function matchesRule(path: string, entry: EntryLike, rule: Rule): boolean
   return true;
 }
 
-/** Bei Überzahl gleichmäßig über den Zeitraum verteilt auswählen; Ergebnis chronologisch */
+/** If there are too many, pick evenly across the whole period; result in chronological order */
 export function applyLimit<T extends { path: string; entry: EntryLike }>(items: readonly T[], limit?: number): T[] {
   const sorted = [...items].sort((a, b) => a.entry.date.localeCompare(b.entry.date) || a.path.localeCompare(b.path));
   if (limit === undefined || sorted.length <= limit) return sorted;

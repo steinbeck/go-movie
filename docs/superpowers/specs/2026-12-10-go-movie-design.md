@@ -1,141 +1,140 @@
-# Go-Movie: Design-Spezifikation
+# Go-Movie: Design specification
 
-**Stand:** 2026-12-10
-**Status:** FREIGEGEBEN am 2026-12-10. Die Entscheidungen stehen in Abschnitt 14.
+**As of:** 2026-12-10
+**Status:** APPROVED on 2026-12-10. The decisions are listed in section 14.
 
-## 1. Zweck
+## 1. Purpose
 
-Eine Web-App zum Go-Training durch Anschauen. Sie spielt anerkannt gute Partien von
-Profis wie einen Film ab, in einstellbarem Tempo und auf Wunsch in Dauerschleife.
-Dieselbe Partie läuft also immer wieder.
+A web app for learning Go by watching. It plays well-regarded professional games like a
+film, at an adjustable speed and, if desired, in a continuous loop, so that the same game
+runs again and again.
 
-Das Ziel ist **Gefühl für Form und Spielfluss durch wiederholtes, passives Anschauen**.
-Die App fragt nicht ab und hilft nicht beim Auswendiglernen. Wer hinschaut, soll
-möglichst ungestört schauen können.
+The goal is **a feel for shape and the flow of the game through repeated, passive
+watching**. The app does not quiz the user and does not help with memorization. Whoever
+is watching should be able to watch with as little disturbance as possible.
 
-Zielgruppe ist ein Amateur im einstelligen Kyu-Bereich, der die App am iPad, am iPhone
-und am Mac nutzt, auch unterwegs ohne Netz.
+The target user is an amateur in the single-digit kyu range who uses the app on iPad,
+iPhone and Mac, including on the go without a network connection.
 
-## 2. Anforderungen
+## 2. Requirements
 
-### Abspielen
-- Tempo stufenlos von 0,25 bis 10 Sekunden pro Zug, im unteren Bereich feiner abgestuft
-  (logarithmische Skala). Voreinstellung: 2 Sekunden.
-- Dauerschleife, standardmäßig an. Nach dem letzten Zug bleibt die Schlussstellung
-  5 Sekunden stehen. Danach folgt 1 Sekunde Ausgangsstellung (leeres Brett bzw. nur
-  Vorgabesteine), dann beginnt dieselbe Partie von vorn.
-- Ist die Schleife aus, hält die Wiedergabe am Ende an.
-- Bedienung: Start/Pause, Zug vor, Zug zurück, Anfang, Ende, Schieberegler über die ganze
-  Partie.
-- Tastatur (Mac): Leertaste Start/Pause, ←/→ Zug zurück/vor, Pos1/Ende, +/− schneller/
-  langsamer, `L` Schleife an/aus, `M` Ton an/aus.
-- Touch (iPad/iPhone): große Knöpfe; ein Tipp aufs Brett startet oder pausiert.
-- Zug vor/zurück pausiert die Wiedergabe. Der Schieberegler ändert den Wiedergabezustand
-  nicht: Lief die Partie, läuft sie ab der neuen Stelle weiter.
-- Eine Tempoänderung wirkt sofort: Der nächste Zug folgt im neuen Abstand, gemessen ab
-  der Änderung.
+### Playback
+- Speed continuously adjustable from 0.25 to 10 seconds per move, with finer steps at the
+  lower end (logarithmic scale). Default: 2 seconds.
+- Continuous loop, on by default. After the last move the final position stays for
+  5 seconds. Then the starting position (empty board or only handicap stones) is shown
+  for 1 second, and the same game starts again from the beginning.
+- With the loop off, playback stops at the end.
+- Controls: play/pause, next move, previous move, start, end, a slider across the whole
+  game.
+- Keyboard (Mac): Space play/pause, ←/→ previous/next move, Home/End, +/− faster/
+  slower, `L` loop on/off, `M` sound on/off.
+- Touch (iPad/iPhone): large buttons; a tap on the board starts or pauses.
+- Next/previous move pauses playback. The slider does not change the playback state: if
+  the game was playing, it continues from the new position.
+- A change of speed takes effect immediately: the next move follows at the new interval,
+  measured from the change.
 
-### Anzeige
-- Der letzte Zug ist markiert (Kreis auf dem Stein).
-- Steinklang bei jedem Zug, abschaltbar. Der Klang wird im Browser erzeugt, es gibt keine
-  Audiodatei und damit keine Lizenzfrage.
-- Neben dem Brett: Schwarz und Weiß mit Rang, Datum, Turnier und Runde, Ergebnis in Worten
-  („Schwarz gewinnt durch Aufgabe“), „Zug 87 / 243“, gefangene Steine beider Seiten.
-- Ein Passen wird kurz eingeblendet.
-- Der Bildschirm bleibt an, solange eine Partie läuft (Screen Wake Lock API).
-- Das Brett ist so groß wie möglich. Im Hochformat stehen die Bedienelemente darunter,
-  im Querformat daneben.
-- Helles oder dunkles Erscheinungsbild folgt der Einstellung des Geräts.
-- Gezeigt wird nur die Hauptlinie. Varianten und Kommentare der Quelldateien werden beim
-  Aufbereiten entfernt.
+### Display
+- The last move is marked (circle on the stone).
+- A stone sound on every move, can be turned off. The sound is generated in the browser;
+  there is no audio file and therefore no licensing question.
+- Next to the board: Black and White with rank, date, tournament and round, result in words
+  (“Black wins by resignation”), “Move 87 / 243”, captured stones for both sides.
+- A pass is shown briefly.
+- The screen stays on while a game is playing (Screen Wake Lock API).
+- The board is as large as possible. In portrait the controls are below it, in landscape
+  next to it.
+- Light or dark appearance follows the device setting.
+- Only the main line is shown. Variations and comments in the source files are removed
+  during processing.
 
-### Auswahl
-- Startseite: „Weiterschauen“ (zuletzt gespielte Partie), darunter die Sammlungen als
-  Karten (Titel, Anzahl, ein Satz, warum sehenswert).
-- Sammlungsansicht: Beschreibung und Partienliste der Sammlung.
-- Gesamtliste aller Partien mit Suchfeld (Spieler, Turnier) und Filtern: Epoche
-  (1950–2015, ab 2016), Jahrzehnt, Sammlung, nur Favoriten, nur ungesehene. Sortiert nach
-  Datum.
-- Knopf „Zufallspartie“, der die aktiven Filter beachtet.
-- Listenzeile: Schwarz – Weiß, Jahr, Turnier, Ergebnis, Favoritenstern, Haken für
-  „gesehen“.
-- Jede Ansicht hat eine eigene Adresse (Hash-Routing). Lesezeichen funktionieren, der
-  Zurück-Knopf des Browsers führt zur Liste.
+### Selection
+- Home page: “Continue watching” (the last game played), below it the collections as
+  cards (title, count, one sentence on why they are worth watching).
+- Collection view: description and list of the games in the collection.
+- List of all games with a search field (player, tournament) and filters: era
+  (1950–2015, from 2016), decade, collection, favorites only, unwatched only. Sorted by
+  date.
+- A “Random game” button that respects the active filters.
+- List row: Black – White, year, tournament, result, favorite star, check mark for
+  “watched”.
+- Every view has its own address (hash routing). Bookmarks work, and the browser's back
+  button leads to the list.
 
-### Merken (pro Gerät)
-- Favoriten, „gesehen“ (eine Partie gilt als gesehen, sobald sie einmal bis zum letzten
-  Zug gelaufen ist), zuletzt gespielte Partie samt Zugnummer, Tempo, Schleife und Ton.
-- Gespeichert im `localStorage` des Browsers. Kein Abgleich zwischen Geräten.
-- Ist der Speicher nicht verfügbar (privater Modus, gesperrt), läuft die App ohne
-  Gedächtnis weiter.
+### Memory (per device)
+- Favorites, “watched” (a game counts as watched once it has played through to the last
+  move), last game played including move number, speed, loop and sound.
+- Stored in the browser's `localStorage`. No synchronization between devices.
+- If storage is not available (private mode, blocked), the app continues without memory.
 
-### Betrieb
-- Öffentlich auf GitHub Pages.
-- Offline-fähig: Beim ersten Besuch lädt das Gerät App und alle Partien (zusammen etwa
-  1–2 MB). Am iPad lässt sich die App über „Zum Home-Bildschirm“ als Vollbild-App
-  ablegen.
-- Oberfläche auf Deutsch, Spielernamen in lateinischer Schrift.
+### Operation
+- Public on GitHub Pages.
+- Works offline: on the first visit the device loads the app and all games (together about
+  1–2 MB). On the iPad the app can be added as a full-screen app via “Add to Home Screen”.
+- Interface in English by default, with German as an option (see section 16); player names
+  in Latin script.
 
-## 3. Nicht-Ziele
+## 3. Non-goals
 
-- Kein Abfrage- oder Auswendiglern-Modus.
-- Keine Varianten, keine Kommentare, keine KI-Analyse.
-- Kein Abgleich zwischen Geräten, kein Konto, kein Server.
-- Keine klassischen Partien vor 1950. Die Auswahl umfasst nur die Meister von 1950 bis
-  2015 und die KI-Ära ab 2016.
-- Kein Hochladen eigener Partien.
+- No quiz or memorization mode.
+- No variations, no comments, no AI analysis.
+- No synchronization between devices, no account, no server.
+- No classical games before 1950. The selection covers only the masters from 1950 to
+  2015 and the AI era from 2016.
+- No uploading of one's own games.
 
-## 4. Architektur
+## 4. Architecture
 
-Zwei getrennte Teile: die **Web-App** und die **Aufbereitung der Partien**.
+Two separate parts: the **web app** and the **processing of the games**.
 
 ```
 go-movie/
-  src/                 Web-App (Vite, TypeScript, Preact)
-    sgf/               Spieldatei → GameRecord
-    engine/            GameRecord → Stellungen
-    player/            Abspiellogik (Zustandsautomat)
-    board/             Brettdarstellung
-    sound/             Steinklang
-    library/           Sammlungen, Liste, Suche, Filter, Zufall
-    storage/           localStorage-Hülle
-    ui/                Ansichten: Start, Sammlung, Liste, Player, Über
+  src/                 web app (Vite, TypeScript, Preact)
+    sgf/               game file → GameRecord
+    engine/            GameRecord → positions
+    player/            playback logic (state machine)
+    board/             board rendering
+    sound/             stone sound
+    library/           collections, list, search, filters, random
+    storage/           localStorage wrapper
+    ui/                views: home, collection, list, player, about
   public/
-    games/<id>.sgf     aufbereitete Partien (nur Hauptlinie)
-    data/index.json    Spieldaten aller Partien
-    data/collections.json  Sammlungen mit aufgelösten Partie-IDs
+    games/<id>.sgf     processed games (main line only)
+    data/index.json    game data of all games
+    data/collections.json  collections with resolved game IDs
   data/
-    collections.json   Auswahlregeln (von Hand gepflegt)
-  tools/               Node-Skripte: Archiv holen, Bibliothek bauen
+    collections.json   selection rules (maintained by hand)
+  tools/               Node scripts: fetch archive, build library
   docs/
 ```
 
-### Abhängigkeiten
-- `vite`, `typescript`, `preact` **10.x**. `@sabaki/shudan` verlangt Preact 8 oder 10,
-  Preact 11 wird nicht unterstützt.
-- `@sabaki/sgf`: Spieldateien lesen und schreiben.
-- `@sabaki/go-board`: Brettlogik, also Steine setzen, Gefangene entfernen, Zulässigkeit
-  prüfen.
-- `@sabaki/shudan`: Brett als Preact-Komponente.
-- `vite-plugin-pwa`: Offline-Fähigkeit und Manifest.
-- `vitest`: Tests.
-- Versionen werden fest eingetragen. Ganz frische Versionen (jünger als zwei Wochen)
-  meiden wir; Beispiel: `@sabaki/shudan` 1.8.0 statt 1.9.0.
+### Dependencies
+- `vite`, `typescript`, `preact` **10.x**. `@sabaki/shudan` requires Preact 8 or 10;
+  Preact 11 is not supported.
+- `@sabaki/sgf`: reading and writing game files.
+- `@sabaki/go-board`: board logic, i.e. placing stones, removing captured stones, checking
+  legality.
+- `@sabaki/shudan`: the board as a Preact component.
+- `vite-plugin-pwa`: offline capability and manifest.
+- `vitest`: tests.
+- Versions are pinned. We avoid very recent versions (less than two weeks old); example:
+  `@sabaki/shudan` 1.8.0 instead of 1.9.0.
 
-### Bausteine und Schnittstellen
+### Building blocks and interfaces
 
 ```ts
-// sgf: Spieldatei lesen
+// sgf: read a game file
 type Vertex = [x: number, y: number];
-interface Move { color: 'B' | 'W'; vertex: Vertex | null }   // null = Passen
+interface Move { color: 'B' | 'W'; vertex: Vertex | null }   // null = pass
 interface GameMeta {
   id: string;
   black: { name: string; rank?: string };
   white: { name: string; rank?: string };
-  date: string;        // Anzeigeform, z.B. "1983-01-13"
+  date: string;        // display form, e.g. "1983-01-13"
   year: number;
   event?: string; round?: string; place?: string;
-  result?: string;     // Roh-RE, z.B. "B+R", "W+0.5", "Jigo"
+  result?: string;     // raw RE, e.g. "B+R", "W+0.5", "Jigo"
   komi?: number; handicap: number;
   source: { name: string; url: string };
 }
@@ -144,27 +143,27 @@ interface GameRecord {
   setup: { black: Vertex[]; white: Vertex[] };
   moves: Move[];
 }
-function parseGame(sgfText: string, id: string): GameRecord;   // wirft GameParseError
+function parseGame(sgfText: string, id: string): GameRecord;   // throws GameParseError
 
-// engine: alle Stellungen vorberechnen
+// engine: precompute all positions
 interface Position {
-  signMap: number[][];          // 1 Schwarz, -1 Weiß, 0 leer
+  signMap: number[][];          // 1 black, -1 white, 0 empty
   lastMove: Vertex | null;
   pass: boolean;
   capturedByBlack: number; capturedByWhite: number;
 }
 function buildPositions(record: GameRecord): Position[];
-// positions[0] = Ausgangsstellung, positions[n] = nach Zug n. Wirft IllegalMoveError.
+// positions[0] = starting position, positions[n] = after move n. Throws IllegalMoveError.
 
-// player: Abspiellogik, ohne DOM
+// player: playback logic, without DOM
 interface Clock { set(fn: () => void, ms: number): unknown; clear(h: unknown): void }
 type Phase = 'paused' | 'playing' | 'holdEnd' | 'holdStart';
 interface PlayerState { index: number; total: number; phase: Phase; speedMs: number; loop: boolean }
 function createPlayer(opts: {
   total: number; clock: Clock; speedMs: number; loop: boolean;
   onChange: (s: PlayerState) => void;
-  onMove?: (index: number) => void;     // für Klang
-  onFinished?: () => void;              // für „gesehen“
+  onMove?: (index: number) => void;     // for the sound
+  onFinished?: () => void;              // for "watched"
 }): {
   play(): void; pause(): void; toggle(): void;
   step(delta: 1 | -1): void; seek(index: number): void;
@@ -180,83 +179,84 @@ function randomGame(games: IndexEntry[], f: Filter, rnd?: () => number): IndexEn
 // storage
 interface Prefs { speedMs: number; loop: boolean; sound: boolean }
 // favorites: Set<id>, seen: Set<id>, last: { id, index } | null
-// Schlüssel mit Versionspräfix "go-movie:v1:", alle Zugriffe in try/catch.
+// Keys with version prefix "go-movie:v1:", every access in try/catch.
 ```
 
-Die Clock wird in den Tests durch eine simulierte Uhr ersetzt. So lassen sich Tempo,
-Schleife und Haltephasen ohne Warten prüfen.
+In the tests the clock is replaced by a simulated clock. This way speed, loop and hold
+phases can be tested without waiting.
 
-### Zustandsautomat des Players
-- `playing`: Nach `speedMs` folgt der nächste Zug. Beim letzten Zug wird `onFinished`
-  ausgelöst; danach geht es mit Schleife in `holdEnd`, ohne Schleife in `paused`.
-- `holdEnd` (5 s) → Index 0, `holdStart` (1 s) → `playing` ab Zug 1.
-- `paused`: kein Timer aktiv.
-- `play()` am Ende ohne Schleife beginnt von vorn.
-- `destroy()` räumt alle Timer ab (Seitenwechsel).
+### Player state machine
+- `playing`: after `speedMs` the next move follows. On the last move `onFinished` is
+  fired; then, with the loop on, the player goes to `holdEnd`, without the loop to
+  `paused`.
+- `holdEnd` (5 s) → index 0, `holdStart` (1 s) → `playing` from move 1.
+- `paused`: no timer active.
+- `play()` at the end without the loop starts from the beginning.
+- `destroy()` clears all timers (on leaving the page).
 
-### Brett und Klang
-- Shudan zeichnet das Brett mit Holzoptik und markiert den letzten Zug. Koordinaten am
-  Rand blenden wir aus, um das Brett ruhig zu halten.
-- Klang: ein kurzer Rauschimpuls mit Bandpass über die Web Audio API. Der Audio-Kontext
-  wird beim ersten Tipp auf Start entsperrt, wie iOS es verlangt. Unterhalb von etwa
-  0,3 s pro Zug bleibt der Klang an, wird aber leiser.
+### Board and sound
+- Shudan draws the board with a wood look and marks the last move. We hide the
+  coordinates at the edge to keep the board calm.
+- Sound: a short noise burst through a band-pass filter via the Web Audio API. The audio
+  context is unlocked on the first tap on play, as iOS requires. Below about 0.3 s per
+  move the sound stays on but becomes quieter.
 
-## 5. Ansichten und Routen
+## 5. Views and routes
 
-| Route | Ansicht |
+| Route | View |
 |---|---|
-| `#/` | Start: Weiterschauen, Sammlungen, Link zur Gesamtliste |
-| `#/c/<collectionId>` | Sammlung |
-| `#/all` | Gesamtliste mit Suche und Filtern |
+| `#/` | Home: Continue watching, collections, link to the list of all games |
+| `#/c/<collectionId>` | Collection |
+| `#/all` | List of all games with search and filters |
 | `#/g/<gameId>` | Player |
-| `#/about` | Über: Quellen, Lizenzen, Bedienung |
+| `#/about` | About: sources, licenses, controls |
 
-Für rund 400 Listeneinträge ist keine Virtualisierung nötig.
+For about 400 list entries no virtualization is needed.
 
-## 6. Partiensammlung
+## 6. Game collection
 
-### Quellen
-- **Andries Brouwers Partienarchiv** am CWI Amsterdam
-  (<https://homepages.cwi.nl/~aeb/go/games/>, Gesamtarchiv `games.7z`, rund 29 MB, über
-  99.000 Partien). Brouwer schreibt dort: „I do not claim any rights on this collection.
-  The games here are in the public domain.“
-- Die **AlphaGo-Partien** (DeepMind) liegen im selben Archiv unter `AlphaGo/`. Verwendet
-  werden nur die Fassungen ohne Kommentare, also nicht `*c.sgf`. Zur Lizenzfrage siehe
-  Abschnitt 14.
-- **Nicht verwendet:** GoGoD und Go4Go (kommerziell) sowie jede Datei mit `US[GoGoD…]`,
-  also als aus GoGoD stammend gekennzeichnet. Das Aufbereitungsskript sortiert solche
-  Dateien automatisch aus.
+### Sources
+- **Andries Brouwer's game archive** at CWI Amsterdam
+  (<https://homepages.cwi.nl/~aeb/go/games/>, full archive `games.7z`, about 29 MB, over
+  99,000 games). Brouwer writes there: “I do not claim any rights on this collection.
+  The games here are in the public domain.”
+- The **AlphaGo games** (DeepMind) are in the same archive under `AlphaGo/`. Only the
+  versions without comments are used, i.e. not `*c.sgf`. On the licensing question see
+  section 14.
+- **Not used:** GoGoD and Go4Go (commercial) and every file with `US[GoGoD…]`, i.e.
+  marked as originating from GoGoD. The processing script discards such files
+  automatically.
 
-Einzelheiten und Belege stehen in [`docs/quellen-und-lizenzen.md`](../../quellen-und-lizenzen.md).
+Details and evidence are in [`docs/sources-and-licenses.md`](../../sources-and-licenses.md).
 
-### Umfang und Sammlungen
-Rund 400 Partien in etwa 14 Sammlungen. Eine Partie darf in mehreren Sammlungen stehen.
-Vorgesehene Sammlungen; die genaue Auswahl regeln die Auswahlregeln:
+### Scope and collections
+About 400 games in about 14 collections. A game may appear in several collections.
+Planned collections; the exact selection is governed by the selection rules:
 
-1. Takagawa Kaku: Honinbo-Serie der 1950er (`Honinbo/Title/`), ausgewogen und gut lesbar
-2. Sakata Eio: Honinbo der 1960er
-3. Otake Hideo und Ishida Yoshio: Meijin der 1970er (`Meijin/Title/`), schöne Form
-4. Takemiya Masaki: „kosmischer“ Stil, Honinbo der 1980er
-5. Kisei 1983: Cho Chikun gegen Fujisawa Shuko, 4:3 nach 0:3 (`Kisei/Title/Kis-1983-*`)
-6. Cho Chikun: Honinbo-Serie 1989–1998
+1. Takagawa Kaku: Honinbo series of the 1950s (`Honinbo/Title/`), balanced and easy to follow
+2. Sakata Eio: Honinbo of the 1960s
+3. Otake Hideo and Ishida Yoshio: Meijin of the 1970s (`Meijin/Title/`), beautiful shape
+4. Takemiya Masaki: “cosmic” style, Honinbo of the 1980s
+5. Kisei 1983: Cho Chikun against Fujisawa Shuko, 4–3 after trailing 0–3 (`Kisei/Title/Kis-1983-*`)
+6. Cho Chikun: Honinbo series 1989–1998
 7. Nie Weiping: China-Japan Super Go 1985 (`CJSuperGo/CJSG-01-*`)
-8. Cho Hunhyun und der erste Ing-Cup 1988/89 (`Ing/01/`)
-9. Lee Changho: Weltmeisterschafts-Finals (Samsung, LG, Fujitsu, Ing)
-10. Lee Sedol: Finals 2000–2015
-11. AlphaGo gegen Fan Hui, Lee Sedol und Ke Jie (`AlphaGo/FanHui`, `LeeSedol`, `May2017`)
-12. AlphaGo „Master“ online 2016/17 (`AlphaGo/NewYear2017`)
-13. AlphaGo gegen sich selbst (`AlphaGo/selfplay2`, `Nature2017`)
-14. Shin Jinseo und die Weltspitze: Finals 2016–2025 (Samsung, LG, Ing, Chunlan)
-15. Japans Titelträger heute: Iyama Yuta, Ichiriki Ryo, Shibano Toramaru
+8. Cho Hunhyun and the first Ing Cup 1988/89 (`Ing/01/`)
+9. Lee Changho: world championship finals (Samsung, LG, Fujitsu, Ing)
+10. Lee Sedol: finals 2000–2015
+11. AlphaGo against Fan Hui, Lee Sedol and Ke Jie (`AlphaGo/FanHui`, `LeeSedol`, `May2017`)
+12. AlphaGo “Master” online 2016/17 (`AlphaGo/NewYear2017`)
+13. AlphaGo against itself (`AlphaGo/selfplay2`, `Nature2017`)
+14. Shin Jinseo and the world's best: finals 2016–2025 (Samsung, LG, Ing, Chunlan)
+15. Japan's title holders today: Iyama Yuta, Ichiriki Ryo, Shibano Toramaru
 
-### Auswahlregeln (`data/collections.json`)
-Von Hand gepflegt, später erweiterbar:
+### Selection rules (`data/collections.json`)
+Maintained by hand, extensible later:
 
 ```json
 {
   "id": "kisei-1983",
-  "title": "Kisei 1983: Cho Chikun gegen Fujisawa Shuko",
-  "blurb": "Cho Chikun liegt 0:3 zurück und gewinnt die nächsten vier Partien.",
+  "title": "Kisei 1983: Cho Chikun against Fujisawa Shuko",
+  "blurb": "Cho Chikun is down 0–3 and wins the next four games.",
   "include": [
     { "glob": "Kisei/Title/Kis-1983-*.sgf" }
   ],
@@ -266,128 +266,132 @@ Von Hand gepflegt, später erweiterbar:
 }
 ```
 
-`include` wählt Dateien per Muster, `games` nennt einzelne Pfade ausdrücklich, und
-`filter` schränkt weiter ein. Der Spielerfilter vergleicht normalisierte Namen über eine
-Alias-Tabelle. `limit` deckelt die Sammlung, wobei die neuesten zuerst kommen.
+`include` selects files by pattern, `games` names individual paths explicitly, and
+`filter` narrows the selection further. The player filter compares normalized names via
+an alias table. `limit` caps the collection, with the most recent games first.
 
-### Aufbereitung (`tools/`)
-1. `npm run fetch-archive`: lädt `games.7z` nach `../go-movie-data/` (überschreibbar mit
-   `GO_MOVIE_DATA`) und entpackt es mit `7zz` in ein Cache-Verzeichnis außerhalb von
-   Dropbox (`~/Library/Caches/go-movie` bzw. `~/.cache/go-movie`, überschreibbar mit
-   `GO_MOVIE_CACHE`), damit nicht 99.000 Einzeldateien synchronisiert werden.
-   Downloaddatum und SHA-256 werden in `archive.json` neben dem Archiv protokolliert.
+### Processing (`tools/`)
+1. `npm run fetch-archive`: downloads `games.7z` to `../go-movie-data/` (can be overridden
+   with `GO_MOVIE_DATA`) and unpacks it with `7zz` into a cache directory outside of
+   Dropbox (`~/Library/Caches/go-movie` or `~/.cache/go-movie`, can be overridden with
+   `GO_MOVIE_CACHE`), so that 99,000 individual files are not synchronized.
+   Download date and SHA-256 are recorded in `archive.json` next to the archive.
 2. `npm run build-library`:
-   - löst die Auswahlregeln gegen das entpackte Archiv auf;
-   - verwirft `US[GoGoD…]`, kommentierte AlphaGo-Fassungen (`*c.sgf`), andere Brettgrößen
-     als 19×19 und Partien mit weniger als 60 Zügen;
-   - dekodiert UTF-8 und fällt auf Latin-1 zurück, denn viele Dateien haben kein `CA[]`;
-   - liest jede Datei, behält nur die Hauptlinie und spielt sie mit `@sabaki/go-board`
-     komplett durch. Unzulässige Züge führen zum Ausschluss mit Begründung im Bericht;
-   - schreibt normalisierte SGFs (`CA[UTF-8]`, `SZ[19]`, Standard-Kopfdaten, `SO[<Quell-URL>]`,
-     ohne Kommentare und Varianten) nach `public/games/<id>.sgf`;
-   - schreibt `public/data/index.json` und `public/data/collections.json`;
-   - gibt einen Bericht aus: Partien je Sammlung, Ausschlüsse mit Grund, Gesamtzahl.
-     Ist eine Sammlung leer, bricht das Skript ab. Liegt die Gesamtzahl außerhalb von
-     300–500, gibt es eine Warnung.
-3. **IDs** werden stabil aus dem Quellpfad abgeleitet, zum Beispiel
+   - resolves the selection rules against the unpacked archive;
+   - discards `US[GoGoD…]`, commented AlphaGo versions (`*c.sgf`), board sizes other than
+     19×19 and games with fewer than 60 moves;
+   - decodes UTF-8 and falls back to Latin-1, because many files have no `CA[]`;
+   - reads each file, keeps only the main line and plays it through completely with
+     `@sabaki/go-board`. Illegal moves lead to exclusion, with the reason in the report;
+   - writes normalized SGFs (`CA[UTF-8]`, `SZ[19]`, standard header data, `SO[<source URL>]`,
+     without comments and variations) to `public/games/<id>.sgf`;
+   - writes `public/data/index.json` and `public/data/collections.json`;
+   - prints a report: games per collection, exclusions with reason, total count.
+     If a collection is empty, the script aborts. If the total is outside
+     300–500, it prints a warning.
+3. **IDs** are derived stably from the source path, for example
    `Kisei/Title/Kis-1983-1.sgf` → `kisei-title-kis-1983-1`.
-4. **Datumsangaben**: Brouwer nutzt Bereiche wie `1955-05-06,07` oder
-   `1933-10-16..1934-01-29`. Angezeigt wird das erste Datum, das Jahr kommt aus den ersten
-   vier Ziffern. Fehlt `DT`, wird `DTX` verwendet.
+4. **Dates**: Brouwer uses ranges such as `1955-05-06,07` or
+   `1933-10-16..1934-01-29`. The first date is displayed, and the year comes from the first
+   four digits. If `DT` is missing, `DTX` is used.
 
-`index.json` enthält je Partie: `id`, Spieler und Ränge, `date`, `year`, `event`,
-`round`, `result`, `komi`, `handicap`, Zugzahl, Sammlungs-IDs und Quelle. Bei rund 400
-Partien sind das etwa 100 KB.
+`index.json` contains per game: `id`, players and ranks, `date`, `year`, `event`,
+`round`, `result`, `komi`, `handicap`, number of moves, collection IDs and source. For
+about 400 games this is about 100 KB.
 
-## 7. Offline und Aktualisierung
-`vite-plugin-pwa` (Workbox) legt beim ersten Besuch App, `index.json`,
-`collections.json` und alle SGFs im Cache ab. Neue Versionen werden im Hintergrund
-geladen und beim nächsten Öffnen aktiv. Ein Manifest mit Symbol (ein Go-Stein) erlaubt
-„Zum Home-Bildschirm“.
+## 7. Offline and updates
+`vite-plugin-pwa` (Workbox) caches the app, `index.json`, `collections.json` and all SGFs
+on the first visit. New versions are loaded in the background and become active the next
+time the app is opened. A manifest with an icon (a Go stone) enables
+“Add to Home Screen”.
 
-## 8. Veröffentlichung
-- Öffentliches Repository `steinbeck/go-movie`.
-- GitHub Actions: Bei jedem Push auf `main` laufen `npm ci`, `npm test` und
-  `npm run build`, danach wird auf GitHub Pages veröffentlicht. Vite-`base` ist
-  `/go-movie/`.
-- Die aufbereiteten Partien liegen im Repo. Das Gesamtarchiv nie, siehe Abschnitt 14.
+## 8. Publication
+- Public repository `steinbeck/go-movie`.
+- GitHub Actions: on every push to `main`, `npm ci`, `npm test` and `npm run build` run,
+  then the site is published to GitHub Pages. The Vite `base` is `/go-movie/`.
+- The processed games are in the repo. The full archive never is; see section 14.
 
-## 9. Fehlerbehandlung
-- Partie lässt sich nicht laden oder lesen: Hinweis und Rückweg zur Liste. Fehlerhafte
-  Partien sollten schon die Aufbereitung aussortiert haben.
-- `index.json` lädt nicht und ist auch nicht im Cache: klare Meldung mit Knopf
-  „Neu laden“.
-- Audio blockiert: stumm weiterspielen.
-- Wake Lock nicht verfügbar oder abgelehnt: ignorieren. Nach dem Zurückkehren in den Tab
-  wird er neu angefordert.
-- `localStorage` nicht verfügbar: Standardwerte, kein Absturz.
+## 9. Error handling
+- A game cannot be loaded or read: a notice and a way back to the list. Faulty games
+  should already have been filtered out during processing.
+- `index.json` does not load and is not in the cache either: a clear message with a
+  “Reload” button.
+- Audio blocked: continue playing silently.
+- Wake Lock not available or refused: ignore. When the user returns to the tab it is
+  requested again.
+- `localStorage` not available: default values, no crash.
 
 ## 10. Tests
-- **Vitest, Logik:**
-  - `sgf`: Kopfdaten, Vorgabesteine (AB/AW, HA), Passen, Hauptlinie bei Varianten,
-    fehlende Felder, Datumsbereiche.
-  - `engine`: Schlagen, Ko, Gefangenenzähler, unzulässiger Zug → Fehler.
-  - `player` mit simulierter Uhr: Tempo, Tempowechsel im Lauf, Schleife mit Haltephasen,
-    Ende ohne Schleife, step pausiert, seek behält den Zustand, `onFinished` genau einmal
-    pro Durchlauf, `destroy` räumt Timer ab.
-  - `library`: Suche, Filterkombinationen, Zufall mit festem Startwert.
-  - `storage`: Rundreise, Verhalten ohne `localStorage`.
-  - `tools`: Dekodierung UTF-8/Latin-1, Normalisierung, GoGoD-Ausschluss, ID-Bildung.
-- **Aufbereitung:** Jede aufgenommene Partie wurde einmal vollständig regelgerecht
-  durchgespielt.
-- **Browser-Abnahme:** App in iPhone-, iPad- und Mac-Größe öffnen, Bildschirmfotos
-  prüfen, eine Partie in Schleife laufen lassen, offline neu laden.
+- **Vitest, logic:**
+  - `sgf`: header data, handicap stones (AB/AW, HA), passes, main line with variations,
+    missing properties, date ranges.
+  - `engine`: captures, ko, capture counters, illegal move → error.
+  - `player` with a simulated clock: speed, speed change while playing, loop with hold
+    phases, end without loop, step pauses, seek keeps the state, `onFinished` exactly once
+    per run, `destroy` clears timers.
+  - `library`: search, filter combinations, random with a fixed seed.
+  - `storage`: round trip, behavior without `localStorage`.
+  - `tools`: UTF-8/Latin-1 decoding, normalization, GoGoD exclusion, ID generation.
+- **Processing:** every included game has been played through once completely according
+  to the rules.
+- **Browser acceptance test:** open the app at iPhone, iPad and Mac size, check
+  screenshots, let a game run in a loop, reload offline.
 
-## 11. Rechenaufwand
-Installation, Build, Tests und das Aufbereiten von rund 400 Partien dauern jeweils unter
-einer Minute (Download des Archivs: etwa 7 s, Entpacken: etwa 7 s). Das läuft lokal auf
-einem Arbeitsrechner. Größere Auswertungen über das Gesamtarchiv gehören auf einen
-Rechenserver.
+## 11. Computing effort
+Installation, build, tests and processing about 400 games each take less than a minute
+(download of the archive: about 7 s, unpacking: about 7 s). This runs locally on a
+workstation. Larger analyses of the full archive belong on a compute server.
 
-## 12. Ablageorte
-- Repository: Code, Dokumentation, Auswahlregeln und später die aufbereiteten
-  Partien.
-- Außerhalb des Repos (`../go-movie-data/`, nicht versioniert): das heruntergeladene
-  Gesamtarchiv `games.7z` und `archive.json`. Der entpackte Inhalt liegt im
-  Cache-Verzeichnis außerhalb von Dropbox, siehe Abschnitt 6.
+## 12. Storage locations
+- Repository: code, documentation, selection rules and later the processed games.
+- Outside the repo (`../go-movie-data/`, not versioned): the downloaded full archive
+  `games.7z` and `archive.json`. The unpacked content is in the cache directory outside of
+  Dropbox, see section 6.
 
-## 13. Reihenfolge der Umsetzung (Grobplan)
-Der ausführliche Implementierungsplan folgt nach Freigabe dieser Spezifikation.
-1. Projektgerüst (Vite, TypeScript, Preact, Vitest), CI.
-2. `sgf` und `engine` mit Tests.
-3. `player` mit Tests.
-4. Aufbereitungsskripte und Auswahlregeln; erste Bibliothek.
-5. Player-Ansicht (Brett, Bedienung, Klang, Wake Lock).
-6. Bibliothek (Start, Sammlungen, Liste, Filter, Zufall), Speicherung.
-7. Offline/PWA, Über-Seite.
-8. Browser-Abnahme, Veröffentlichung auf GitHub Pages.
+## 13. Order of implementation (outline)
+The detailed implementation plan follows after approval of this specification.
+1. Project scaffold (Vite, TypeScript, Preact, Vitest), CI.
+2. `sgf` and `engine` with tests.
+3. `player` with tests.
+4. Processing scripts and selection rules; first library.
+5. Player view (board, controls, sound, Wake Lock).
+6. Library (home, collections, list, filters, random), storage.
+7. Offline/PWA, about page.
+8. Browser acceptance test, publication on GitHub Pages.
 
-## 14. Entscheidungen (getroffen am 2026-12-10)
+## 14. Decisions (made on 2026-12-10)
 
-1. **Spezifikation freigegeben.** Umsetzung danach ohne weitere Rückfragen bis zur
-   veröffentlichten Seite.
-2. **AlphaGo-Partien werden aufgenommen**, mit DeepMind als Quelle und ohne Kommentare.
-   Begründung: Züge sind Fakten, die geschützten Kommentare fehlen.
-3. **Die rund 400 aufbereiteten Partien liegen im Repository**, jede mit Quellenangabe
-   (`SO[]`). Das Gesamtarchiv kommt nie ins Repo.
-4. **Der Code steht unter der MIT-Lizenz.** Die Partien bleiben gemeinfrei, die Quellen
-   werden genannt.
+1. **Specification approved.** Implementation then proceeds without further questions up
+   to the published site.
+2. **AlphaGo games are included**, with DeepMind as the source and without comments.
+   Reason: moves are facts; the protected comments are left out.
+3. **The roughly 400 processed games are in the repository**, each with a source reference
+   (`SO[]`). The full archive never goes into the repo.
+4. **The code is under the MIT license.** The games remain in the public domain, and the
+   sources are named.
 
-## 15. Technische Befunde aus der Vorabprüfung
+## 15. Technical findings from the preliminary check
 
-- `@sabaki/sgf` lädt beim Import `fs`, `iconv-lite` und `jschardet`. Im Browser-Bündel
-  werden diese drei per Vite-Alias auf eine leere Datei umgeleitet. Das spart rund
-  600 kB, und Node-Polyfills sind nicht nötig. Die App nutzt nur `parse(string)`.
-- `@sabaki/sgf` ist CommonJS: Import mit `import sgf from '@sabaki/sgf'`, nicht mit
-  benannten Importen.
-- `@sabaki/go-board`: `makeMove` liefert ein neues Brett, `set()` verändert das Brett
-  dagegen selbst. Die Ko-Sperre (`preventKo`) bleibt aus, weil sie auch nach einem Passen
-  greift und sonst falsche Fehler meldet. `tt` als Passen wird selbst auf `null`
-  umgesetzt.
-- `@sabaki/shudan` 1.8.0: `BoundedGoban` berechnet die Feldgröße aus `maxWidth` und
-  `maxHeight`, die ein `ResizeObserver` auf dem Container liefert. Holzoptik ist im CSS
-  enthalten.
-- Versionen: vite 8.3.8, preact 10.29.8, @preact/preset-vite 2.10.6, vitest 5.1.2,
+- `@sabaki/sgf` loads `fs`, `iconv-lite` and `jschardet` on import. In the browser bundle
+  these three are redirected to an empty file via a Vite alias. This saves about
+  600 kB, and no Node polyfills are needed. The app only uses `parse(string)`.
+- `@sabaki/sgf` is CommonJS: import with `import sgf from '@sabaki/sgf'`, not with
+  named imports.
+- `@sabaki/go-board`: `makeMove` returns a new board, whereas `set()` modifies the board
+  itself. The ko check (`preventKo`) stays off, because it also applies after a pass and
+  would otherwise report false errors. `tt` as a pass is converted to `null` by our own
+  code.
+- `@sabaki/shudan` 1.8.0: `BoundedGoban` computes the field size from `maxWidth` and
+  `maxHeight`, which a `ResizeObserver` on the container provides. The wood look is
+  included in the CSS.
+- Versions: vite 8.3.8, preact 10.29.8, @preact/preset-vite 2.10.6, vitest 5.1.2,
   jsdom 31.0.1, vite-plugin-pwa 2.0.0, typescript 7.0.2.
-- Die Partien des Archivs ohne Datum (AlphaGo-Selbstspiele) bekommen über die
-  Auswahlregel ein Ersatzdatum (`defaultDate`).
+- The archive games without a date (AlphaGo self-play games) get a substitute date via
+  the selection rule (`defaultDate`).
+
+## 16. Update 2026-12-15: interface language
+
+- The interface is now in English by default, with a switch to German. The choice is made
+  per device and remembered.
+- Collection titles and descriptions exist in both languages.
+- The repository, code comments, tests and commit messages are in English.

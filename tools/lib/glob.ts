@@ -1,4 +1,4 @@
-/** Einfache Glob-Muster: * (ohne /), ** (auch über /), ? (ein Zeichen) */
+/** Simple glob patterns: * (not across /), ** (across /), ? (one character) */
 export function globToRegExp(glob: string): RegExp {
   let source = '';
   for (let i = 0; i < glob.length; i++) {

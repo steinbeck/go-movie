@@ -1,18 +1,18 @@
-# Abhängigkeiten und Build
+# Dependencies and build output
 node_modules/
 dist/
 dev-dist/
 coverage/
 *.tsbuildinfo
 
-# Partienarchive und Rohdaten nie ins Repo (liegen in ../go-movie-data/)
+# Game archives and raw data never go into the repository (they live in ../go-movie-data/)
 raw/
 *.7z
 *.tgz
 *.tar.gz
 *.zip
 
-# Lokales
+# Local files
 .DS_Store
 .env
 .env.*
@@ -21,8 +21,8 @@ raw/
 .vscode/
 .idea/
 
-# Abgeleitete Lese-PDFs (liegen per Dropbox vor, nicht im Repo)
+# Derived reading copies as PDF (kept locally, not in the repository)
 docs/**/*.pdf
 
-# Arbeitsbereich der Plan-Ausführung
+# Scratch space of the plan executor
 .superpowers/

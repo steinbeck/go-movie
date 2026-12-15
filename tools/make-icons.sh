@@ -1,5 +1,5 @@
 #!/bin/sh
-# Erzeugt die PNG-Symbole aus public/icon.svg mit headless Chrome (vollflächig, iOS rundet selbst ab).
+# Renders the PNG icons from public/icon.svg with headless Chrome (full-bleed; iOS rounds the corners itself).
 set -e
 cd "$(dirname "$0")/.."
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
@@ -13,4 +13,4 @@ cp "$TMP/180.png" public/apple-touch-icon.png
 cp "$TMP/192.png" public/icon-192.png
 cp "$TMP/512.png" public/icon-512.png
 rm -rf "$TMP"
-echo "Symbole erzeugt."
+echo "Icons written."

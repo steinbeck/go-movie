@@ -1,30 +1,47 @@
 import { describe, expect, it } from 'vitest';
 import { describeResult } from './result.ts';
 
-describe('describeResult', () => {
+describe('describeResult in English', () => {
+  it.each([
+    ['B+R', 'Black wins by resignation'],
+    ['W+Resign', 'White wins by resignation'],
+    ['W+0.5', 'White wins by 0.5 points'],
+    ['B+1', 'Black wins by 1 point'],
+    ['B+12.5', 'Black wins by 12.5 points'],
+    ['W+T', 'White wins on time'],
+    ['B+F', 'Black wins by forfeit'],
+    ['B+', 'Black wins'],
+    ['Jigo', 'Draw (jigo)'],
+    ['0', 'Draw (jigo)'],
+    ['Void', 'No result'],
+    ['Unfin', 'Unfinished'],
+    ['?', 'Unfinished'],
+  ])('%s → %s', (raw, expected) => {
+    expect(describeResult(raw, 'en')).toBe(expected);
+  });
+
+  it('uses English by default', () => {
+    expect(describeResult('B+R')).toBe('Black wins by resignation');
+  });
+
+  it('reports a missing result', () => {
+    expect(describeResult(undefined, 'en')).toBe('Result unknown');
+  });
+
+  it('returns anything unknown unchanged', () => {
+    expect(describeResult('Black wins by 3', 'en')).toBe('Black wins by 3');
+  });
+});
+
+describe('describeResult in German', () => {
   it.each([
     ['B+R', 'Schwarz gewinnt durch Aufgabe'],
-    ['W+Resign', 'Weiß gewinnt durch Aufgabe'],
     ['W+0.5', 'Weiß gewinnt mit 0,5 Punkten'],
     ['B+1', 'Schwarz gewinnt mit 1 Punkt'],
-    ['B+12.5', 'Schwarz gewinnt mit 12,5 Punkten'],
     ['W+T', 'Weiß gewinnt durch Zeitüberschreitung'],
-    ['B+F', 'Schwarz gewinnt kampflos'],
-    ['B+', 'Schwarz gewinnt'],
     ['Jigo', 'Unentschieden (Jigo)'],
-    ['0', 'Unentschieden (Jigo)'],
-    ['Void', 'Ohne Ergebnis'],
-    ['Unfin', 'Nicht zu Ende gespielt'],
-    ['?', 'Nicht zu Ende gespielt'],
+    [undefined, 'Ergebnis unbekannt'],
   ])('%s → %s', (raw, expected) => {
-    expect(describeResult(raw)).toBe(expected);
-  });
-
-  it('meldet fehlendes Ergebnis', () => {
-    expect(describeResult(undefined)).toBe('Ergebnis unbekannt');
-  });
-
-  it('gibt Unbekanntes unverändert zurück', () => {
-    expect(describeResult('Black wins by 3')).toBe('Black wins by 3');
+    expect(describeResult(raw, 'de')).toBe(expected);
   });
 });

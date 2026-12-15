@@ -1,60 +1,67 @@
 # Go-Movie
 
-Eine Web-App zum Go-Training durch Anschauen: Sie spielt anerkannt gute Profipartien wie
-einen Film ab, in einstellbarem Tempo und auf Wunsch in Dauerschleife. So prägen sich
-Form und Spielfluss durch Wiederholung ein.
+A web app for learning go by watching: it plays acclaimed professional games like a film,
+at a speed you choose and, if you like, in an endless loop. Seeing the same game again and
+again builds a feel for shape and the flow of the stones.
 
-**Zur App:** <https://steinbeck.github.io/go-movie/>
+**Open the app:** <https://steinbeck.github.io/go-movie/>
 
-## Was die App kann
+## What it does
 
-- 401 Partien von 1952 bis 2026 in 15 thematischen Sammlungen, dazu eine durchsuchbare
-  Gesamtliste mit Filtern und Zufallspartie.
-- Wiedergabe mit 0,25 bis 10 Sekunden pro Zug, Dauerschleife, Steinklang, Markierung des
-  letzten Zugs, Schieberegler, Tastaturkürzel.
-- Läuft im Browser auf iPad, iPhone und Mac, auch offline („Zum Home-Bildschirm“).
-- Favoriten und „gesehen“ speichert jedes Gerät für sich.
+- 401 games from 1952 to 2026 in 15 themed collections, plus a searchable list of all
+  games with filters and a random pick.
+- Playback at 0.25 to 10 seconds per move, endless loop, stone sound, the last move
+  marked, a slider across the whole game, keyboard shortcuts.
+- Runs in the browser on iPad, iPhone and Mac, also offline ("Add to Home Screen").
+- English by default, with a switch to German. Favourites, "seen" and the language are
+  remembered on each device.
 
-## Entwicklung
+## Development
 
 ```sh
 npm install
-npm run dev          # Entwicklungsserver
-npm test             # Tests
-npm run build        # Produktionsbau nach dist/
+npm run dev          # development server
+npm test             # tests
+npm run build        # production build into dist/
 ```
 
-Node 24 oder neuer. Jeder Push auf `main` baut und veröffentlicht die Seite über GitHub
-Actions auf GitHub Pages.
+Requires Node 24 or later. Every push to `main` builds the site and publishes it to
+GitHub Pages through GitHub Actions.
 
-## Partien neu zusammenstellen
+Interface texts live in [`src/i18n/messages.ts`](src/i18n/messages.ts), one block per
+language; a test makes sure both languages have the same keys.
 
-Die Auswahl steht in [`data/collections.json`](data/collections.json): je Sammlung Titel,
-Beschreibung und Regeln (Dateimuster im Archiv, Spieler, Jahre, nur Finals, Höchstzahl).
+## Rebuilding the game library
+
+The selection is defined in [`data/collections.json`](data/collections.json): for each
+collection a title and description in English and German, and rules (file patterns in the
+archive, player, years, finals only, maximum number). If a collection has more candidates
+than its maximum, games are picked evenly across the whole period.
 
 ```sh
-npm run fetch-archive   # lädt Brouwers Archiv nach ../go-movie-data/ und entpackt es
-npm run build-library   # schreibt public/games/, public/data/ und data/library-report.md
+npm run fetch-archive   # downloads Brouwer's archive to ../go-movie-data/ and unpacks it
+npm run build-library   # writes public/games/, public/data/ and data/library-report.md
 ```
 
-Das Archiv (`games.7z`, rund 29 MB) liegt nie im Repository. Entpackt wird nach
-`~/Library/Caches/go-movie` (Linux: `~/.cache/go-movie`); beides lässt sich mit
-`GO_MOVIE_DATA` und `GO_MOVIE_CACHE` umstellen. Zum Entpacken braucht es `7zz`
-(`brew install sevenzip`). Die App-Symbole erzeugt `sh tools/make-icons.sh` aus
-`public/icon.svg`.
+The archive (`games.7z`, about 29 MB) is never stored in this repository. It is unpacked
+to `~/Library/Caches/go-movie` (Linux: `~/.cache/go-movie`); both locations can be changed
+with `GO_MOVIE_DATA` and `GO_MOVIE_CACHE`. Unpacking needs `7zz`
+(`brew install sevenzip`). The app icons are rendered from `public/icon.svg` by
+`sh tools/make-icons.sh`.
 
-## Quellen und Lizenz
+## Sources and licence
 
-Die Partien stammen aus Andries Brouwers gemeinfreiem Archiv
-(<https://homepages.cwi.nl/~aeb/go/games/>), die AlphaGo-Partien von DeepMind (nur die
-Züge, ohne Kommentare). Kommerzielle Datenbanken (GoGoD, Go4Go) und daraus abgeleitete
-Dateien werden nicht verwendet. Einzelheiten: [docs/quellen-und-lizenzen.md](docs/quellen-und-lizenzen.md).
+The games come from Andries Brouwer's public-domain archive
+(<https://homepages.cwi.nl/~aeb/go/games/>); the AlphaGo games were published by DeepMind
+(moves only, without commentary). Commercial databases (GoGoD, Go4Go) and files derived
+from them are not used. Details: [docs/sources-and-licenses.md](docs/sources-and-licenses.md).
 
-Der Code steht unter der [MIT-Lizenz](LICENSE). Brett, Spielregeln und SGF-Leser stammen
-aus den Bibliotheken von [Sabaki](https://github.com/SabakiHQ) (MIT).
+The code is released under the [MIT licence](LICENSE). Board, rules and SGF reader come
+from the [Sabaki](https://github.com/SabakiHQ) libraries (MIT).
 
-## Dokumentation
+## Documentation
 
-- [Design-Spezifikation](docs/superpowers/specs/2026-12-10-go-movie-design.md)
-- [Implementierungsplan](docs/superpowers/plans/2026-12-10-go-movie.md)
-- [Bibliotheksbericht](data/library-report.md)
+- [Design specification](docs/superpowers/specs/2026-12-10-go-movie-design.md)
+- [Implementation plan](docs/superpowers/plans/2026-12-10-go-movie.md)
+- [Final report](docs/final-report.md)
+- [Library report](data/library-report.md)

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { installAudioUnlock } from './unlock.ts';
 
 describe('installAudioUnlock', () => {
-  it('entsperrt den Ton bei touchend und click, die iOS als Nutzergeste wertet', () => {
+  it('unlocks audio on touchend and click, which iOS treats as user gestures', () => {
     const target = new EventTarget();
     const sound = { unlock: vi.fn(), play: vi.fn() };
     installAudioUnlock(target, sound);
@@ -13,7 +13,7 @@ describe('installAudioUnlock', () => {
     }
   });
 
-  it('reagiert nicht auf andere Ereignisse', () => {
+  it('ignores other events', () => {
     const target = new EventTarget();
     const sound = { unlock: vi.fn(), play: vi.fn() };
     installAudioUnlock(target, sound);

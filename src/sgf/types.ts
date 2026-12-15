@@ -3,7 +3,7 @@ export type Color = 'B' | 'W';
 
 export interface Move {
   color: Color;
-  /** null bedeutet Passen */
+  /** null means pass */
   vertex: Vertex | null;
 }
 

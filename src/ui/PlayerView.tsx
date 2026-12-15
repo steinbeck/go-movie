@@ -6,11 +6,13 @@ import { parseGame } from '../sgf/parse.ts';
 import { describeResult } from '../sgf/result.ts';
 import type { GameRecord } from '../sgf/types.ts';
 import { getClickSound } from '../sound/click.ts';
+import { useLang } from '../i18n/context.ts';
 import type { Prefs, Store } from '../storage/storage.ts';
 import { Board } from './Board.tsx';
 import { Controls } from './Controls.tsx';
-import { loadGameText } from './data.ts';
+import { LoadError, loadGameText } from './data.ts';
 import { GameInfo } from './GameInfo.tsx';
+import { LanguageSwitch } from './LanguageSwitch.tsx';
 import { Message } from './Message.tsx';
 import { commandForKey } from './shortcuts.ts';
 import { hasInAppHistory } from './useHashRoute.ts';
@@ -36,9 +38,12 @@ function goBack(e: MouseEvent) {
   }
 }
 
+type GameError = 'game-not-found' | 'game-failed' | 'unreadable';
+
 export function PlayerView({ id, store, favorite, onToggleFavorite, onSeen }: Props) {
+  const { lang, t } = useLang();
   const [game, setGame] = useState<LoadedGame | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<GameError | null>(null);
   const [prefs, setPrefsState] = useState<Prefs>(() => store.getPrefs());
   const [state, setState] = useState<PlayerState | null>(null);
   const playerRef = useRef<Player | null>(null);
@@ -62,8 +67,9 @@ export function PlayerView({ id, store, favorite, onToggleFavorite, onSeen }: Pr
         (loaded) => {
           if (!cancelled) setGame(loaded);
         },
-        (e: Error) => {
-          if (!cancelled) setError(e.message);
+        (e: unknown) => {
+          // a file that loads but cannot be parsed or replayed is unreadable
+          if (!cancelled) setError(e instanceof LoadError && e.code !== 'library-failed' ? e.code : 'unreadable');
         },
       );
     return () => {
@@ -184,9 +190,10 @@ export function PlayerView({ id, store, favorite, onToggleFavorite, onSeen }: Pr
   }, []);
 
   if (error) {
-    return <Message title="Partie nicht verfügbar" text={error} action={<a class="button" href="#/">Zur Startseite</a>} />;
+    const text = { 'game-not-found': t.errors.gameNotFound, 'game-failed': t.errors.gameLoadFailed, unreadable: t.errors.gameUnreadable }[error];
+    return <Message title={t.errors.gameUnavailableTitle} text={text} action={<a class="button" href="#/">{t.errors.toStartPage}</a>} />;
   }
-  if (!game || !state) return <p class="loading">Partie wird geladen …</p>;
+  if (!game || !state) return <p class="loading">{t.player.loading}</p>;
 
   const position = game.positions[state.index];
   const meta = game.record.meta;
@@ -197,16 +204,17 @@ export function PlayerView({ id, store, favorite, onToggleFavorite, onSeen }: Pr
     <div class="player">
       <div class="player-top">
         <a class="back" href="#/" onClick={goBack}>
-          ← Zurück
+          {t.player.back}
         </a>
         <span class="player-title">
           {meta.black.name} – {meta.white.name}
         </span>
+        <LanguageSwitch />
       </div>
       <div class="board-area">
         <Board signMap={position.signMap} lastMove={position.lastMove} onTap={() => player()?.toggle()} />
-        {passBy && <div class="banner">{passBy === 'B' ? 'Schwarz' : 'Weiß'} passt</div>}
-        {state.phase === 'holdEnd' && <div class="banner">Ende · {describeResult(meta.result)}</div>}
+        {passBy && <div class="banner">{t.player.passes(passBy)}</div>}
+        {state.phase === 'holdEnd' && <div class="banner">{t.player.end} · {describeResult(meta.result, lang)}</div>}
       </div>
       <aside class="side">
         <GameInfo meta={meta} state={state} position={position} />

@@ -6,12 +6,12 @@ export const REPO_ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)
 export const ARCHIVE_URL = 'https://homepages.cwi.nl/~aeb/go/games/games.7z';
 export const SOURCE_BASE_URL = 'https://homepages.cwi.nl/~aeb/go/games/games/';
 
-/** Ablage des heruntergeladenen Archivs (nicht versioniert) */
+/** Where the downloaded archive is kept (not versioned) */
 export function dataDir(): string {
   return process.env.GO_MOVIE_DATA ?? resolve(REPO_ROOT, '..', 'go-movie-data');
 }
 
-/** Entpacktes Archiv, bewusst außerhalb von Dropbox */
+/** Unpacked archive, deliberately outside Dropbox */
 export function cacheDir(): string {
   if (process.env.GO_MOVIE_CACHE) return process.env.GO_MOVIE_CACHE;
   if (platform() === 'darwin') return join(homedir(), 'Library', 'Caches', 'go-movie');

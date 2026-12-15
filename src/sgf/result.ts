@@ -1,24 +1,26 @@
-const COLOR_NAME: Record<string, string> = { B: 'Schwarz', W: 'Weiß' };
+import { DEFAULT_LANG, type Lang } from '../i18n/lang.ts';
+import { messages } from '../i18n/messages.ts';
 
-/** Übersetzt ein SGF-Ergebnis (RE) in einen deutschen Satz. */
-export function describeResult(raw: string | undefined): string {
+/** Turns an SGF result (RE) into a sentence in the given language. */
+export function describeResult(raw: string | undefined, lang: Lang = DEFAULT_LANG): string {
+  const t = messages[lang];
   const re = raw?.trim();
-  if (!re) return 'Ergebnis unbekannt';
-  if (/^(0|jigo|draw)$/i.test(re)) return 'Unentschieden (Jigo)';
-  if (/^void$/i.test(re)) return 'Ohne Ergebnis';
-  if (/^(\?|unfin\w*|unknown)$/i.test(re)) return 'Nicht zu Ende gespielt';
+  if (!re) return t.result.unknown;
+  if (/^(0|jigo|draw)$/i.test(re)) return t.result.draw;
+  if (/^void$/i.test(re)) return t.result.void;
+  if (/^(\?|unfin\w*|unknown)$/i.test(re)) return t.result.unfinished;
 
   const match = /^([BW])\+(.*)$/i.exec(re);
   if (!match) return re;
-  const who = COLOR_NAME[match[1].toUpperCase()];
+  const who = t.player.colorName(match[1].toUpperCase() as 'B' | 'W');
   const how = match[2].trim();
-  if (how === '') return `${who} gewinnt`;
-  if (/^(r|res|resign)$/i.test(how)) return `${who} gewinnt durch Aufgabe`;
-  if (/^(t|time)$/i.test(how)) return `${who} gewinnt durch Zeitüberschreitung`;
-  if (/^(f|forfeit)$/i.test(how)) return `${who} gewinnt kampflos`;
-  const points = Number.parseFloat(how);
-  if (Number.isFinite(points) && /^\d+(\.\d+)?$/.test(how)) {
-    return `${who} gewinnt mit ${points.toLocaleString('de-DE')} ${points === 1 ? 'Punkt' : 'Punkten'}`;
+  if (how === '') return t.result.wins(who);
+  if (/^(r|res|resign)$/i.test(how)) return t.result.byResignation(who);
+  if (/^(t|time)$/i.test(how)) return t.result.onTime(who);
+  if (/^(f|forfeit)$/i.test(how)) return t.result.byForfeit(who);
+  if (/^\d+(\.\d+)?$/.test(how)) {
+    const points = Number.parseFloat(how);
+    return t.result.byPoints(who, points.toLocaleString(t.locale), points === 1);
   }
-  return `${who} gewinnt (${how})`;
+  return t.result.other(who, how);
 }

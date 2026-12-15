@@ -4,7 +4,7 @@ import type { GameRecord, Vertex } from '../sgf/types.ts';
 export interface Position {
   signMap: number[][];
   lastMove: Vertex | null;
-  /** true, wenn der Zug, der zu dieser Stellung führte, ein Passen war */
+  /** true if the move that led to this position was a pass */
   pass: boolean;
   capturedByBlack: number;
   capturedByWhite: number;
@@ -15,7 +15,7 @@ export class IllegalMoveError extends Error {
   moveNumber: number;
 
   constructor(moveNumber: number, reason: string) {
-    super(`Zug ${moveNumber} ist unzulässig (${reason})`);
+    super(`Move ${moveNumber} is illegal (${reason})`);
     this.moveNumber = moveNumber;
   }
 }
@@ -30,7 +30,7 @@ function snapshot(board: Board, lastMove: Vertex | null): Position {
   };
 }
 
-/** positions[0] ist die Ausgangsstellung, positions[n] die Stellung nach Zug n. */
+/** positions[0] is the starting position, positions[n] the position after move n. */
 export function buildPositions(record: GameRecord): Position[] {
   let board = Board.fromDimensions(record.size);
   for (const vertex of record.setup.black) board.set(vertex, 1);
@@ -44,7 +44,7 @@ export function buildPositions(record: GameRecord): Position[] {
     }
     const sign = move.color === 'B' ? 1 : -1;
     try {
-      // ohne preventKo: die Ko-Sperre von go-board überdauert ein Passen
+      // no preventKo: go-board's ko lock survives a pass
       board = board.makeMove(sign, move.vertex, { preventOverwrite: true, preventSuicide: true });
     } catch (e) {
       throw new IllegalMoveError(i + 1, (e as Error).message);

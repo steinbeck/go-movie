@@ -1,3 +1,4 @@
+import { DEFAULT_LANG, isLang, type Lang } from '../i18n/lang.ts';
 import { clampSpeed } from '../player/player.ts';
 
 export interface KeyValue {
@@ -15,7 +16,7 @@ export function memoryBackend(): KeyValue {
   };
 }
 
-/** localStorage mit Rückfall auf den Arbeitsspeicher, falls der Browser ihn sperrt */
+/** localStorage, falling back to memory when the browser blocks it */
 export function browserBackend(): KeyValue {
   const fallback = memoryBackend();
   return {
@@ -31,7 +32,7 @@ export function browserBackend(): KeyValue {
       try {
         window.localStorage.setItem(key, value);
       } catch {
-        // gesperrt oder voll: nur für diese Sitzung merken
+        // blocked or full: keep it for this session only
       }
     },
   };
@@ -53,6 +54,8 @@ export interface LastGame {
 export interface Store {
   getPrefs(): Prefs;
   setPrefs(patch: Partial<Prefs>): Prefs;
+  getLang(): Lang;
+  setLang(lang: Lang): void;
   getFavorites(): Set<string>;
   toggleFavorite(id: string): Set<string>;
   getSeen(): Set<string>;
@@ -94,6 +97,13 @@ export function createStore(kv: KeyValue): Store {
       const next = { ...getPrefs(), ...patch };
       write('prefs', next);
       return next;
+    },
+    getLang() {
+      const value = read('lang');
+      return isLang(value) ? value : DEFAULT_LANG;
+    },
+    setLang(lang) {
+      write('lang', lang);
     },
     getFavorites: () => readSet('favorites'),
     toggleFavorite(id) {

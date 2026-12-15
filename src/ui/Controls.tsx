@@ -1,3 +1,4 @@
+import { useLang } from '../i18n/context.ts';
 import type { PlayerState } from '../player/player.ts';
 import { formatSpeed, msToSlider, SLIDER_MAX, sliderToMs } from '../player/speed.ts';
 import type { Prefs } from '../storage/storage.ts';
@@ -19,8 +20,10 @@ export interface ControlsProps {
 }
 
 export function Controls(p: ControlsProps) {
+  const { lang, t } = useLang();
+  const c = t.controls;
   const running = p.state.phase !== 'paused';
-  const speedText = `${formatSpeed(p.prefs.speedMs)} pro Zug`;
+  const speedText = c.perMove(formatSpeed(p.prefs.speedMs, lang));
   return (
     <div class="controls">
       <input
@@ -31,34 +34,35 @@ export function Controls(p: ControlsProps) {
         max={p.state.total}
         step={1}
         value={p.state.index}
-        aria-label="Zug wählen"
+        aria-label={c.chooseMove}
+        aria-valuetext={t.moveOf(p.state.index, p.state.total)}
         onInput={(e) => p.onSeek(Number(e.currentTarget.value))}
       />
       <div class="transport">
-        <button type="button" class="icon-button" onClick={p.onStart} aria-label="Zum Anfang" title="Zum Anfang (Pos1)">
+        <button type="button" class="icon-button" onClick={p.onStart} aria-label={c.toStart} title={c.toStartTitle}>
           <FirstIcon />
         </button>
-        <button type="button" class="icon-button" onClick={() => p.onStep(-1)} aria-label="Zug zurück" title="Zug zurück (←)">
+        <button type="button" class="icon-button" onClick={() => p.onStep(-1)} aria-label={c.prev} title={c.prevTitle}>
           <PrevIcon />
         </button>
         <button
           type="button"
           class="icon-button primary"
           onClick={p.onToggle}
-          aria-label={running ? 'Pause' : 'Abspielen'}
-          title="Abspielen / Pause (Leertaste)"
+          aria-label={running ? c.pause : c.play}
+          title={c.playPauseTitle}
         >
           {running ? <PauseIcon size={28} /> : <PlayIcon size={28} />}
         </button>
-        <button type="button" class="icon-button" onClick={() => p.onStep(1)} aria-label="Zug vor" title="Zug vor (→)">
+        <button type="button" class="icon-button" onClick={() => p.onStep(1)} aria-label={c.next} title={c.nextTitle}>
           <NextIcon />
         </button>
-        <button type="button" class="icon-button" onClick={p.onEnd} aria-label="Zum Ende" title="Zum Ende (Ende)">
+        <button type="button" class="icon-button" onClick={p.onEnd} aria-label={c.toEnd} title={c.toEndTitle}>
           <LastIcon />
         </button>
       </div>
       <div class="speed">
-        <label for="speed-slider">Tempo</label>
+        <label for="speed-slider">{c.speed}</label>
         <input
           id="speed-slider"
           type="range"
@@ -72,14 +76,14 @@ export function Controls(p: ControlsProps) {
         <output for="speed-slider">{speedText}</output>
       </div>
       <div class="toggles">
-        <button type="button" class={p.prefs.loop ? 'toggle on' : 'toggle'} aria-pressed={p.prefs.loop} onClick={p.onLoop} title="Schleife (L)">
-          <LoopIcon size={18} /> Schleife
+        <button type="button" class={p.prefs.loop ? 'toggle on' : 'toggle'} aria-pressed={p.prefs.loop} onClick={p.onLoop} title={c.loopTitle}>
+          <LoopIcon size={18} /> {c.loop}
         </button>
-        <button type="button" class={p.prefs.sound ? 'toggle on' : 'toggle'} aria-pressed={p.prefs.sound} onClick={p.onSound} title="Ton (M)">
-          {p.prefs.sound ? <SoundIcon size={18} /> : <MuteIcon size={18} />} Ton
+        <button type="button" class={p.prefs.sound ? 'toggle on' : 'toggle'} aria-pressed={p.prefs.sound} onClick={p.onSound} title={c.soundTitle}>
+          {p.prefs.sound ? <SoundIcon size={18} /> : <MuteIcon size={18} />} {c.sound}
         </button>
         <button type="button" class={p.favorite ? 'toggle on' : 'toggle'} aria-pressed={p.favorite} onClick={p.onFavorite}>
-          <StarIcon size={18} /> Favorit
+          <StarIcon size={18} /> {c.favorite}
         </button>
       </div>
     </div>

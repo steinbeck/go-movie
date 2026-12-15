@@ -14,9 +14,9 @@ export class RejectedGame extends Error {
 export interface NormalizeOptions {
   id: string;
   sourceUrl: string;
-  /** für Dateien ohne DT/DTX, z.B. die AlphaGo-Selbstspiele */
+  /** for files without DT/DTX, e.g. the AlphaGo self-play games */
   defaultDate?: string;
-  /** Schreibweisen vereinheitlichen, z.B. „Alphago“ → „AlphaGo“ */
+  /** unify spellings, e.g. "Alphago" → "AlphaGo" */
   displayNames?: Record<string, string>;
 }
 
@@ -33,7 +33,7 @@ interface TreeNode {
 }
 
 export function normalizeGame(text: string, opts: NormalizeOptions): NormalizedGame {
-  if (/US\[[^\]]*GoGoD/i.test(text)) throw new RejectedGame('aus GoGoD abgeleitet');
+  if (/US\[[^\]]*GoGoD/i.test(text)) throw new RejectedGame('derived from GoGoD');
 
   let record: GameRecord;
   try {
@@ -42,8 +42,8 @@ export function normalizeGame(text: string, opts: NormalizeOptions): NormalizedG
     if (e instanceof GameParseError) throw new RejectedGame(e.message);
     throw e;
   }
-  if (record.size !== 19) throw new RejectedGame(`Brettgröße ${record.size}`);
-  if (record.moves.length < MIN_MOVES) throw new RejectedGame(`nur ${record.moves.length} Züge`);
+  if (record.size !== 19) throw new RejectedGame(`board size ${record.size}`);
+  if (record.moves.length < MIN_MOVES) throw new RejectedGame(`only ${record.moves.length} moves`);
   try {
     buildPositions(record);
   } catch (e) {
@@ -51,7 +51,7 @@ export function normalizeGame(text: string, opts: NormalizeOptions): NormalizedG
     throw e;
   }
   const when = normalizeDate(record.meta.date) ?? normalizeDate(opts.defaultDate);
-  if (!when) throw new RejectedGame('kein Datum');
+  if (!when) throw new RejectedGame('no date');
 
   const meta = record.meta;
   const names = opts.displayNames ?? {};
@@ -86,7 +86,7 @@ export function normalizeGame(text: string, opts: NormalizeOptions): NormalizedG
     parent = node;
   });
 
-  // Kopf in einer Zeile, danach zehn Züge pro Zeile
+  // header on one line, then ten moves per line
   const output = sgf
     .stringify([root] as never, { linebreak: '', indent: '' })
     .replace(/;[BW]\[/, '\n$&')

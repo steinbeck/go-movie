@@ -16,7 +16,7 @@ describe('Router', () => {
     expect(parseHash(hash)).toEqual(route);
   });
 
-  it('erzeugt Adressen, die wieder gelesen werden', () => {
+  it('produces addresses that parse back', () => {
     const routes: Route[] = [{ name: 'home' }, { name: 'all' }, { name: 'about' }, { name: 'collection', id: 'a b' }, { name: 'game', id: 'x-1' }];
     for (const route of routes) expect(parseHash(hrefFor(route))).toEqual(route);
   });

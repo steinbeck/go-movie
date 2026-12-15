@@ -1,3 +1,4 @@
+import { useLang } from '../i18n/context.ts';
 import type { IndexEntry, Marks } from '../library/types.ts';
 import { describeResult } from '../sgf/result.ts';
 import { eventLabel, formatPlayer } from './format.ts';
@@ -10,12 +11,13 @@ interface Props {
 }
 
 export function GameList({ games, marks, onToggleFavorite }: Props) {
-  if (games.length === 0) return <p class="empty">Keine Partie passt zu diesen Filtern.</p>;
+  const { lang, t } = useLang();
+  if (games.length === 0) return <p class="empty">{t.noMatches}</p>;
   return (
     <ul class="game-list">
       {games.map((g) => {
         const favorite = marks.favorites.has(g.id);
-        const meta = [String(g.year), eventLabel(g.event, g.round), describeResult(g.result)].filter(Boolean).join(' · ');
+        const meta = [String(g.year), eventLabel(g.event, g.round, lang), describeResult(g.result, lang)].filter(Boolean).join(' · ');
         return (
           <li key={g.id} class="game-row">
             <a class="game-link" href={hrefFor({ name: 'game', id: g.id })}>
@@ -25,7 +27,7 @@ export function GameList({ games, marks, onToggleFavorite }: Props) {
               <span class="game-meta">{meta}</span>
             </a>
             {marks.seen.has(g.id) && (
-              <span class="seen" aria-label="Gesehen" title="Gesehen">
+              <span class="seen" aria-label={t.list.seen} title={t.list.seen}>
                 ✓
               </span>
             )}
@@ -33,7 +35,7 @@ export function GameList({ games, marks, onToggleFavorite }: Props) {
               type="button"
               class={favorite ? 'star on' : 'star'}
               aria-pressed={favorite}
-              aria-label={favorite ? 'Aus den Favoriten entfernen' : 'Zu den Favoriten'}
+              aria-label={favorite ? t.list.removeFavorite : t.list.addFavorite}
               onClick={() => onToggleFavorite(g.id)}
             >
               ★

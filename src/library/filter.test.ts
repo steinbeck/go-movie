@@ -15,20 +15,20 @@ const GAMES = [
 const NO_MARKS: Marks = { favorites: new Set(), seen: new Set() };
 
 describe('filterGames', () => {
-  it('sortiert ohne Filter alle Partien nach Datum', () => {
+  it('sorts all games by date without a filter', () => {
     expect(filterGames(GAMES, EMPTY_FILTER, NO_MARKS).map((g) => g.id)).toEqual(['a', 'b', 'd', 'c']);
   });
 
-  it('sucht ohne Rücksicht auf Groß-/Kleinschreibung und Akzente, alle Wörter müssen passen', () => {
+  it('searches ignoring case and accents; all words must match', () => {
     const q = (query: string) => filterGames(GAMES, { ...EMPTY_FILTER, query }, NO_MARKS).map((g) => g.id);
     expect(q('shuko')).toEqual(['b']);
     expect(q('SAMSUNG shin')).toEqual(['c']);
     expect(q('1952')).toEqual(['a']);
     expect(q('alphago lee')).toEqual(['d']);
-    expect(q('niemand')).toEqual([]);
+    expect(q('nobody')).toEqual([]);
   });
 
-  it('filtert nach Epoche, Jahrzehnt und Sammlung', () => {
+  it('filters by era, decade and collection', () => {
     const f = (patch: Partial<typeof EMPTY_FILTER>) => filterGames(GAMES, { ...EMPTY_FILTER, ...patch }, NO_MARKS).map((g) => g.id);
     expect(f({ epoch: 'masters' })).toEqual(['a', 'b']);
     expect(f({ epoch: 'ai' })).toEqual(['d', 'c']);
@@ -36,7 +36,7 @@ describe('filterGames', () => {
     expect(f({ collection: 'world' })).toEqual(['c']);
   });
 
-  it('filtert nach Favoriten und ungesehenen Partien', () => {
+  it('filters by favourites and unseen games', () => {
     const marks: Marks = { favorites: new Set(['a', 'c']), seen: new Set(['a']) };
     expect(filterGames(GAMES, { ...EMPTY_FILTER, favoritesOnly: true }, marks).map((g) => g.id)).toEqual(['a', 'c']);
     expect(filterGames(GAMES, { ...EMPTY_FILTER, unseenOnly: true }, marks).map((g) => g.id)).toEqual(['b', 'd', 'c']);
@@ -44,18 +44,18 @@ describe('filterGames', () => {
 });
 
 describe('randomGame', () => {
-  it('wählt aus den gefilterten Partien', () => {
+  it('picks from the filtered games', () => {
     expect(randomGame(GAMES, { ...EMPTY_FILTER, epoch: 'ai' }, NO_MARKS, () => 0)?.id).toBe('d');
     expect(randomGame(GAMES, { ...EMPTY_FILTER, epoch: 'ai' }, NO_MARKS, () => 0.999)?.id).toBe('c');
   });
 
-  it('liefert null, wenn nichts passt', () => {
-    expect(randomGame(GAMES, { ...EMPTY_FILTER, query: 'niemand' }, NO_MARKS)).toBeNull();
+  it('returns null when nothing matches', () => {
+    expect(randomGame(GAMES, { ...EMPTY_FILTER, query: 'nobody' }, NO_MARKS)).toBeNull();
   });
 });
 
 describe('decadesOf', () => {
-  it('liefert die vorkommenden Jahrzehnte aufsteigend', () => {
+  it('returns the decades present, ascending', () => {
     expect(decadesOf(GAMES)).toEqual([1950, 1980, 2010, 2020]);
   });
 });

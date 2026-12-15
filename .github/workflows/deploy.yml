@@ -1,4 +1,4 @@
-name: Bauen und veröffentlichen
+name: Build and deploy
 
 on:
   push:

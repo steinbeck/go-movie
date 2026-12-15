@@ -1,8 +1,11 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { LangContext, langState } from '../i18n/context.ts';
 import type { IndexEntry } from '../library/types.ts';
 import { GameList } from './GameList.tsx';
+
+afterEach(cleanup);
 
 const game: IndexEntry = {
   id: 'kisei-title-kis-1983-7',
@@ -20,28 +23,37 @@ const game: IndexEntry = {
   collections: ['kisei-1983'],
   source: 'x',
 };
-
-afterEach(cleanup);
+const noMarks = { favorites: new Set<string>(), seen: new Set<string>() };
 
 describe('GameList', () => {
-  it('zeigt Spieler, Jahr, Turnier und Ergebnis und verlinkt die Partie', () => {
+  it('shows players, year, tournament and result and links to the game', () => {
     render(<GameList games={[game]} marks={{ favorites: new Set(), seen: new Set([game.id]) }} onToggleFavorite={() => {}} />);
     const link = screen.getByRole('link');
     expect(link.getAttribute('href')).toBe('#/g/kisei-title-kis-1983-7');
     expect(link.textContent).toContain('Cho Chikun (9p)');
-    expect(link.textContent).toContain('1983 · 7th Kisei Title, Partie 7 · Schwarz gewinnt durch Aufgabe');
-    expect(screen.getByLabelText('Gesehen')).toBeTruthy();
+    expect(link.textContent).toContain('1983 · 7th Kisei Title, Game 7 · Black wins by resignation');
+    expect(screen.getByLabelText('Seen')).toBeTruthy();
   });
 
-  it('meldet den Favoriten-Klick', () => {
+  it('reports a click on the favourite star', () => {
     const onToggle = vi.fn();
-    render(<GameList games={[game]} marks={{ favorites: new Set(), seen: new Set() }} onToggleFavorite={onToggle} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Zu den Favoriten' }));
+    render(<GameList games={[game]} marks={noMarks} onToggleFavorite={onToggle} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Add to favourites' }));
     expect(onToggle).toHaveBeenCalledWith(game.id);
   });
 
-  it('zeigt einen Hinweis bei leerer Liste', () => {
-    render(<GameList games={[]} marks={{ favorites: new Set(), seen: new Set() }} onToggleFavorite={() => {}} />);
-    expect(screen.getByText('Keine Partie passt zu diesen Filtern.')).toBeTruthy();
+  it('says so when the list is empty', () => {
+    render(<GameList games={[]} marks={noMarks} onToggleFavorite={() => {}} />);
+    expect(screen.getByText('No game matches these filters.')).toBeTruthy();
+  });
+
+  it('speaks German when German is chosen', () => {
+    render(
+      <LangContext.Provider value={langState('de')}>
+        <GameList games={[game]} marks={noMarks} onToggleFavorite={() => {}} />
+      </LangContext.Provider>,
+    );
+    expect(screen.getByRole('link').textContent).toContain('7th Kisei Title, Partie 7 · Schwarz gewinnt durch Aufgabe');
+    expect(screen.getByRole('button', { name: 'Zu den Favoriten' })).toBeTruthy();
   });
 });

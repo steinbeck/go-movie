@@ -3,7 +3,7 @@ import { parseHash, type Route } from './router.ts';
 
 let navigations = 0;
 
-/** true, wenn der Browser-Verlauf eine Ansicht dieser App enthält, zu der „Zurück“ führen kann */
+/** true if the browser history holds a view of this app that "Back" can return to */
 export function hasInAppHistory(): boolean {
   return navigations > 0;
 }

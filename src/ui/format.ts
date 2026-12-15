@@ -1,28 +1,26 @@
-const MONTHS = [
-  'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
-  'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember',
-];
+import { DEFAULT_LANG, type Lang } from '../i18n/lang.ts';
+import { messages } from '../i18n/messages.ts';
 
 export function formatPlayer(name: string, rank?: string): string {
   return rank ? `${name} (${rank})` : name;
 }
 
-export function eventLabel(event?: string, round?: string): string {
-  if (!event) return round ? `Partie ${round}` : '';
-  if (!round) return event;
-  return /^\d+$/.test(round) ? `${event}, Partie ${round}` : `${event}, ${round}`;
+export function eventLabel(event: string | undefined, round: string | undefined, lang: Lang = DEFAULT_LANG): string {
+  const game = /^\d+$/.test(round ?? '') ? messages[lang].player.game(round!) : round;
+  return [event, game].filter(Boolean).join(', ');
 }
 
-export function formatDate(date?: string): string {
+export function formatDate(date: string | undefined, lang: Lang = DEFAULT_LANG): string {
   if (!date) return '';
   const match = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(date);
   if (!match) return date;
   const [, year, month, day] = match;
-  const monthName = month ? MONTHS[Number(month) - 1] : undefined;
+  const monthName = month ? messages[lang].months[Number(month) - 1] : undefined;
   if (!monthName) return year;
-  return day ? `${Number(day)}. ${monthName} ${year}` : `${monthName} ${year}`;
+  if (!day) return `${monthName} ${year}`;
+  return lang === 'de' ? `${Number(day)}. ${monthName} ${year}` : `${Number(day)} ${monthName} ${year}`;
 }
 
-export function formatNumber(n: number): string {
-  return n.toLocaleString('de-DE');
+export function formatNumber(n: number, lang: Lang = DEFAULT_LANG): string {
+  return n.toLocaleString(messages[lang].locale);
 }

@@ -7,7 +7,7 @@ import './ui/styles.css';
 
 registerSW({ immediate: true });
 
-// Audio darf erst nach einer Nutzergeste starten; jede Geste entsperrt bzw. weckt den Kontext
+// audio may only start after a user gesture; every gesture unlocks or wakes the context
 installAudioUnlock(window, getClickSound());
 
 render(<App />, document.getElementById('app')!);

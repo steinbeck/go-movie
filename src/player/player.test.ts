@@ -56,12 +56,12 @@ function setup(overrides: Partial<PlayerOptions> = {}) {
 }
 
 describe('createPlayer', () => {
-  it('startet pausiert bei Zug 0', () => {
+  it('starts paused at move 0', () => {
     const { player } = setup();
     expect(player.getState()).toEqual({ index: 0, total: 3, phase: 'paused', speedMs: 1000, loop: false });
   });
 
-  it('spielt einen Zug pro Tempo-Intervall', () => {
+  it('plays one move per speed interval', () => {
     const { player, advance, onMove } = setup();
     player.play();
     expect(player.getState().phase).toBe('playing');
@@ -74,7 +74,7 @@ describe('createPlayer', () => {
     expect(onMove.mock.calls).toEqual([[1], [2]]);
   });
 
-  it('hält ohne Schleife am Ende an und meldet das Ende einmal', () => {
+  it('stops at the end without loop and reports the end once', () => {
     const { player, advance, onFinished, pending } = setup();
     player.play();
     advance(5000);
@@ -83,7 +83,7 @@ describe('createPlayer', () => {
     expect(pending()).toBe(0);
   });
 
-  it('beginnt nach dem Ende ohne Schleife mit play() von vorn', () => {
+  it('starts over with play() after the end without loop', () => {
     const { player, advance } = setup();
     player.play();
     advance(3000);
@@ -93,7 +93,7 @@ describe('createPlayer', () => {
     expect(player.getState().index).toBe(1);
   });
 
-  it('hält mit Schleife die Schlussstellung, zeigt die Ausgangsstellung und beginnt von vorn', () => {
+  it('with loop holds the final position, shows the start and begins again', () => {
     const { player, advance, onFinished } = setup({ total: 2, loop: true });
     player.play();
     advance(2000);
@@ -111,7 +111,7 @@ describe('createPlayer', () => {
     expect(onFinished).toHaveBeenCalledTimes(2);
   });
 
-  it('übernimmt eine Tempoänderung sofort', () => {
+  it('applies a speed change at once', () => {
     const { player, advance } = setup({ speedMs: 10000 });
     player.play();
     advance(3000);
@@ -122,7 +122,7 @@ describe('createPlayer', () => {
     expect(player.getState().index).toBe(1);
   });
 
-  it('begrenzt das Tempo auf 250 bis 10000 ms', () => {
+  it('limits the speed to 250–10000 ms', () => {
     const { player } = setup();
     player.setSpeed(10);
     expect(player.getState().speedMs).toBe(250);
@@ -130,7 +130,7 @@ describe('createPlayer', () => {
     expect(player.getState().speedMs).toBe(10000);
   });
 
-  it('pausiert bei step und bleibt in den Grenzen', () => {
+  it('pauses on step and stays within bounds', () => {
     const { player, onMove, pending } = setup();
     player.play();
     player.step(1);
@@ -143,7 +143,7 @@ describe('createPlayer', () => {
     expect(onMove).toHaveBeenCalledTimes(1);
   });
 
-  it('springt mit seek und spielt weiter, wenn es lief', () => {
+  it('jumps with seek and keeps playing if it was playing', () => {
     const { player, advance } = setup({ total: 10 });
     player.play();
     advance(500);
@@ -155,14 +155,14 @@ describe('createPlayer', () => {
     expect(player.getState().index).toBe(6);
   });
 
-  it('bleibt bei seek pausiert, wenn es pausiert war', () => {
+  it('stays paused on seek if it was paused', () => {
     const { player, pending } = setup({ total: 10 });
     player.seek(7);
     expect(player.getState()).toMatchObject({ index: 7, phase: 'paused' });
     expect(pending()).toBe(0);
   });
 
-  it('spielt nach seek während holdEnd an der neuen Stelle weiter', () => {
+  it('continues at the new position after seek during holdEnd', () => {
     const { player, advance } = setup({ total: 4, loop: true });
     player.play();
     advance(4000);
@@ -173,7 +173,7 @@ describe('createPlayer', () => {
     expect(player.getState().index).toBe(2);
   });
 
-  it('geht bei seek ans Ende in die Schlusspause (Schleife) oder hält an', () => {
+  it('on seek to the end enters the final hold (loop) or stops', () => {
     const looped = setup({ total: 4, loop: true });
     looped.player.play();
     looped.player.toEnd();
@@ -186,7 +186,7 @@ describe('createPlayer', () => {
     expect(plain.player.getState()).toMatchObject({ index: 4, phase: 'paused' });
   });
 
-  it('beendet die Schlusspause, wenn die Schleife ausgeschaltet wird', () => {
+  it('ends the final hold when the loop is switched off', () => {
     const { player, advance, pending } = setup({ total: 2, loop: true });
     player.play();
     advance(2000);
@@ -195,7 +195,7 @@ describe('createPlayer', () => {
     expect(pending()).toBe(0);
   });
 
-  it('wechselt mit toggle zwischen Abspielen und Pause', () => {
+  it('toggles between playing and paused', () => {
     const { player } = setup();
     player.toggle();
     expect(player.getState().phase).toBe('playing');
@@ -203,19 +203,19 @@ describe('createPlayer', () => {
     expect(player.getState().phase).toBe('paused');
   });
 
-  it('übernimmt und begrenzt startIndex', () => {
+  it('takes and clamps startIndex', () => {
     expect(setup({ startIndex: 2 }).player.getState().index).toBe(2);
     expect(setup({ startIndex: 99 }).player.getState().index).toBe(3);
   });
 
-  it('tut bei einer Partie ohne Züge nichts', () => {
+  it('does nothing for a game without moves', () => {
     const { player, pending } = setup({ total: 0 });
     player.play();
     expect(player.getState().phase).toBe('paused');
     expect(pending()).toBe(0);
   });
 
-  it('räumt bei destroy alle Timer ab und meldet nichts mehr', () => {
+  it('clears all timers on destroy and reports nothing more', () => {
     const { player, advance, onChange, pending } = setup();
     player.play();
     const calls = onChange.mock.calls.length;

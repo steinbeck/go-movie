@@ -2,6 +2,7 @@
 import { cleanup, render, screen } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { Position } from '../engine/positions.ts';
+import { LangContext, langState } from '../i18n/context.ts';
 import type { GameMeta } from '../sgf/types.ts';
 import { GameInfo } from './GameInfo.tsx';
 
@@ -22,21 +23,32 @@ const position: Position = { signMap: [], lastMove: null, pass: false, capturedB
 const state = { index: 87, total: 205, phase: 'paused' as const, speedMs: 2000, loop: true };
 
 describe('GameInfo', () => {
-  it('nennt Turnier und Jahr in einer Zeile', () => {
+  it('names tournament and year on one line', () => {
     render(<GameInfo meta={meta} state={state} position={position} />);
-    expect(screen.getByText('27th Samsung Cup Final, Partie 1 · 2022')).toBeTruthy();
+    expect(screen.getByText('27th Samsung Cup Final, Game 1 · 2022')).toBeTruthy();
   });
 
-  it('kennzeichnet Datum, Ort und Komi als Nebenangaben, die auf schmalen Bildschirmen entfallen dürfen', () => {
+  it('marks date, place and komi as secondary details that narrow screens may drop', () => {
     render(<GameInfo meta={meta} state={state} position={position} />);
-    expect(screen.getByText('7. November 2022 · Seoul').classList.contains('secondary')).toBe(true);
-    expect(screen.getByText('Komi 6,5').classList.contains('secondary')).toBe(true);
+    expect(screen.getByText('7 November 2022 · Seoul').classList.contains('secondary')).toBe(true);
+    expect(screen.getByText('Komi 6.5').classList.contains('secondary')).toBe(true);
   });
 
-  it('zeigt Ergebnis, Zugzähler und Gefangene', () => {
+  it('shows result, move counter and prisoners', () => {
     render(<GameInfo meta={meta} state={state} position={position} />);
-    expect(screen.getByText('Schwarz gewinnt durch Aufgabe')).toBeTruthy();
+    expect(screen.getByText('Black wins by resignation')).toBeTruthy();
+    expect(screen.getByText(/Move/).textContent).toBe('Move 87 / 205');
+    expect(screen.getByText('2 captured')).toBeTruthy();
+  });
+
+  it('speaks German when German is chosen', () => {
+    render(
+      <LangContext.Provider value={langState('de')}>
+        <GameInfo meta={meta} state={state} position={position} />
+      </LangContext.Provider>,
+    );
+    expect(screen.getByText('7. November 2022 · Seoul')).toBeTruthy();
+    expect(screen.getByText('Komi 6,5')).toBeTruthy();
     expect(screen.getByText(/Zug/).textContent).toBe('Zug 87 / 205');
-    expect(screen.getByText('2 gefangen')).toBeTruthy();
   });
 });

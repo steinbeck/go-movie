@@ -1,3 +1,5 @@
+import { useLang } from '../i18n/context.ts';
+import { localize } from '../i18n/lang.ts';
 import type { Epoch, Filter, Library } from '../library/types.ts';
 
 interface Props {
@@ -8,6 +10,8 @@ interface Props {
 }
 
 export function FilterBar({ filter, onChange, library, decades }: Props) {
+  const { lang, t } = useLang();
+  const f = t.filters;
   const set = (patch: Partial<Filter>) => onChange({ ...filter, ...patch });
   return (
     <div class="filters" role="search">
@@ -15,50 +19,50 @@ export function FilterBar({ filter, onChange, library, decades }: Props) {
         class="search"
         id="filter-query"
         type="search"
-        placeholder="Spieler, Turnier oder Jahr"
-        aria-label="Suche"
+        placeholder={f.searchPlaceholder}
+        aria-label={f.search}
         value={filter.query}
         onInput={(e) => set({ query: e.currentTarget.value })}
       />
-      <select id="filter-epoch" aria-label="Epoche" value={filter.epoch} onChange={(e) => set({ epoch: e.currentTarget.value as Epoch })}>
-        <option value="all">Alle Epochen</option>
-        <option value="masters">Meister 1950–2015</option>
-        <option value="ai">KI-Ära ab 2016</option>
+      <select id="filter-epoch" aria-label={f.epoch} value={filter.epoch} onChange={(e) => set({ epoch: e.currentTarget.value as Epoch })}>
+        <option value="all">{f.epochAll}</option>
+        <option value="masters">{f.epochMasters}</option>
+        <option value="ai">{f.epochAi}</option>
       </select>
       <select
         id="filter-decade"
-        aria-label="Jahrzehnt"
+        aria-label={f.decade}
         value={filter.decade === null ? '' : String(filter.decade)}
         onChange={(e) => set({ decade: e.currentTarget.value === '' ? null : Number(e.currentTarget.value) })}
       >
-        <option value="">Alle Jahrzehnte</option>
+        <option value="">{f.decadeAll}</option>
         {decades.map((d) => (
           <option key={d} value={String(d)}>
-            {d}er
+            {f.decadeName(d)}
           </option>
         ))}
       </select>
       <select
         id="filter-collection"
-        aria-label="Sammlung"
+        aria-label={f.collection}
         value={filter.collection ?? ''}
         onChange={(e) => set({ collection: e.currentTarget.value === '' ? null : e.currentTarget.value })}
       >
-        <option value="">Alle Sammlungen</option>
+        <option value="">{f.collectionAll}</option>
         {library.collections.map((c) => (
           <option key={c.id} value={c.id}>
-            {c.title}
+            {localize(c.title, lang)}
           </option>
         ))}
       </select>
       <div class="checks">
         <label>
           <input id="filter-favorites" type="checkbox" checked={filter.favoritesOnly} onChange={(e) => set({ favoritesOnly: e.currentTarget.checked })} />
-          Nur Favoriten
+          {f.favoritesOnly}
         </label>
         <label>
           <input id="filter-unseen" type="checkbox" checked={filter.unseenOnly} onChange={(e) => set({ unseenOnly: e.currentTarget.checked })} />
-          Nur ungesehene
+          {f.unseenOnly}
         </label>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
+import { useLang } from '../i18n/context.ts';
 import { decadesOf, filterGames, randomGame } from '../library/filter.ts';
 import { EMPTY_FILTER, type Filter, type Library, type Marks } from '../library/types.ts';
 import { FilterBar } from './FilterBar.tsx';
@@ -12,10 +13,11 @@ interface Props {
   onToggleFavorite: (id: string) => void;
 }
 
-// Filter bleibt erhalten, wenn man aus einer Partie zurückkommt
+// keep the filter when coming back from a game
 let rememberedFilter: Filter = EMPTY_FILTER;
 
 export function AllGamesView({ library, marks, onToggleFavorite }: Props) {
+  const { t } = useLang();
   const [filter, setFilterState] = useState<Filter>(rememberedFilter);
   const setFilter = (f: Filter) => {
     rememberedFilter = f;
@@ -33,23 +35,23 @@ export function AllGamesView({ library, marks, onToggleFavorite }: Props) {
     <div class="page">
       <TopBar />
       <header class="view-header">
-        <h1>Alle Partien</h1>
+        <h1>{t.allGamesTitle}</h1>
       </header>
       <FilterBar filter={filter} onChange={setFilter} library={library} decades={decades} />
       <div class="list-summary">
         <span>
-          {games.length} von {library.games.length} Partien
+          {t.filteredCount(games.length, library.games.length)}
           {filtered && (
             <>
               {' · '}
-              <button type="button" class="link" style="background:none;border:0;padding:0;cursor:pointer;text-decoration:underline" onClick={() => setFilter(EMPTY_FILTER)}>
-                Filter zurücksetzen
+              <button type="button" class="link-button" onClick={() => setFilter(EMPTY_FILTER)}>
+                {t.resetFilters}
               </button>
             </>
           )}
         </span>
         <button type="button" class="button" onClick={playRandom} disabled={games.length === 0}>
-          Zufallspartie
+          {t.randomGame}
         </button>
       </div>
       <GameList games={games} marks={marks} onToggleFavorite={onToggleFavorite} />

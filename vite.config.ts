@@ -3,7 +3,7 @@ import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
-// @sabaki/sgf lädt beim Import Node-Module, die im Browser nicht gebraucht werden
+// @sabaki/sgf loads Node modules on import that the browser does not need
 const empty = fileURLToPath(new URL('./src/shims/empty.cjs', import.meta.url));
 
 export default defineConfig({
@@ -20,8 +20,8 @@ export default defineConfig({
       manifest: {
         name: 'Go-Movie',
         short_name: 'Go-Movie',
-        description: 'Go-Profipartien als Film abspielen',
-        lang: 'de',
+        description: 'Watch professional go games like a film',
+        lang: 'en',
         start_url: '/go-movie/',
         scope: '/go-movie/',
         display: 'standalone',

@@ -1,4 +1,4 @@
-/* Layout: Brett im Mittelpunkt; Listen als ruhige Lesespalte; Holzton nur fürs Brett und Akzente */
+/* Layout: the board at the centre; lists as a calm reading column; wood tone only for the board and accents */
 :root {
   --bg: #f6f4ef;
   --surface: #ffffff;
@@ -182,7 +182,7 @@ button, input, select { font: inherit; color: inherit; }
 @media (orientation: portrait) {
   .side { max-height: 48dvh; }
 }
-/* Telefon hochkant: Nebenangaben weglassen, damit das Brett die volle Breite bekommt */
+/* Phone upright: drop secondary details so the board gets the full width */
 @media (orientation: portrait) and (max-width: 600px) {
   .facts.secondary { display: none; }
   .side { gap: 0.6rem; }
@@ -200,10 +200,22 @@ kbd { font-family: ui-monospace, Menlo, monospace; font-size: 0.85em; border: 1p
   * { animation: none !important; transition: none !important; }
 }
 
-/* Telefon quer: schmalere Seitenleiste, Nebenangaben weglassen */
+/* Phone sideways: narrower sidebar, drop secondary details */
 @media (orientation: landscape) and (max-height: 500px) {
   .player { grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem); }
   .facts.secondary { display: none; }
   .side { gap: 0.5rem; padding-top: 0.4rem; }
   .controls { gap: 0.4rem; }
 }
+
+/* Language switch: two small segments, the active one filled */
+.lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: none; }
+.lang-switch button {
+  border: 0; background: var(--surface); color: var(--muted); cursor: pointer;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; padding: 0.3rem 0.6rem; min-height: 30px;
+}
+.lang-switch button.on { background: var(--fg); color: var(--bg); }
+.site-header-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.topbar-links { align-items: center; }
+.player-top .lang-switch { margin-left: auto; }
+.link-button { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; color: inherit; font: inherit; }

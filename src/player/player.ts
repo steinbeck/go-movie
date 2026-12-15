@@ -34,9 +34,9 @@ export interface PlayerOptions {
   loop: boolean;
   startIndex?: number;
   onChange: (state: PlayerState) => void;
-  /** nach jedem Vorwärtszug, z.B. für den Steinklang */
+  /** after every forward move, e.g. for the stone sound */
   onMove?: (index: number) => void;
-  /** wenn die Wiedergabe den letzten Zug selbst erreicht hat */
+  /** when playback itself has reached the last move */
   onFinished?: () => void;
 }
 
@@ -93,7 +93,7 @@ export function createPlayer(opts: PlayerOptions): Player {
     emit();
   }
 
-  // Wiedergabe läuft und steht am letzten Zug
+  // playback is running and has reached the last move
   function atEnd() {
     if (loop) {
       phase = 'holdEnd';

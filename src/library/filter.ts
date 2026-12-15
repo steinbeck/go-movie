@@ -2,7 +2,7 @@ import type { Filter, IndexEntry, Marks } from './types.ts';
 
 export const AI_ERA_START = 2016;
 
-/** Kleinbuchstaben ohne Akzente, für eine tolerante Suche */
+/** Lower case without accents, for a forgiving search */
 export function fold(text: string): string {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }

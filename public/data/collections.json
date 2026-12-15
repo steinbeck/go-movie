@@ -1,8 +1,14 @@
 [
   {
     "id": "takagawa-honinbo",
-    "title": "Takagawa Kaku: neun Jahre Honinbo",
-    "blurb": "Takagawa verteidigte den Honinbo-Titel von 1952 bis 1960 mit ruhigem, ausgewogenem Spiel. Seine Partien gelten als ideal, um Gefühl für Balance und gute Form zu entwickeln.",
+    "title": {
+      "en": "Takagawa Kaku: nine years as Honinbo",
+      "de": "Takagawa Kaku: neun Jahre Honinbo"
+    },
+    "blurb": {
+      "en": "Takagawa defended the Honinbo title from 1952 to 1960 with calm, balanced play. His games are considered ideal for developing a feel for balance and good shape.",
+      "de": "Takagawa verteidigte den Honinbo-Titel von 1952 bis 1960 mit ruhigem, ausgewogenem Spiel. Seine Partien gelten als ideal, um Gefühl für Balance und gute Form zu entwickeln."
+    },
     "games": [
       "honinbo-title-hon-1952-1",
       "honinbo-title-hon-1952-2",
@@ -59,8 +65,14 @@
   },
   {
     "id": "sakata-honinbo",
-    "title": "Sakata Eio: das Rasiermesser",
-    "blurb": "Sakata hielt den Honinbo von 1961 bis 1967. Er war berühmt für scharfe Taktik und überraschende Rettungen scheinbar toter Gruppen.",
+    "title": {
+      "en": "Sakata Eio: the razor",
+      "de": "Sakata Eio: das Rasiermesser"
+    },
+    "blurb": {
+      "en": "Sakata held the Honinbo title from 1961 to 1967. He was famous for sharp tactics and surprising rescues of groups that looked dead.",
+      "de": "Sakata hielt den Honinbo von 1961 bis 1967. Er war berühmt für scharfe Taktik und überraschende Rettungen scheinbar toter Gruppen."
+    },
     "games": [
       "honinbo-title-hon-1961-1",
       "honinbo-title-hon-1961-2",
@@ -106,8 +118,14 @@
   },
   {
     "id": "otake-ishida-meijin",
-    "title": "Otake und Ishida: Meijin der 1970er",
-    "blurb": "Otake Hideo stand für schöne, dicke Form, Ishida Yoshio für präzises Rechnen. Ihre Duelle um den neuen Meijin-Titel zeigen klassisches japanisches Go in Bestform.",
+    "title": {
+      "en": "Otake and Ishida: the Meijin in the 1970s",
+      "de": "Otake und Ishida: Meijin der 1970er"
+    },
+    "blurb": {
+      "en": "Otake Hideo stood for beautiful, thick shape, Ishida Yoshio for precise counting. Their duels for the new Meijin title show classical Japanese go at its best.",
+      "de": "Otake Hideo stand für schöne, dicke Form, Ishida Yoshio für präzises Rechnen. Ihre Duelle um den neuen Meijin-Titel zeigen klassisches japanisches Go in Bestform."
+    },
     "games": [
       "meijin-title-mei-1976-1",
       "meijin-title-mei-1976-2",
@@ -132,9 +150,15 @@
     ]
   },
   {
-    "id": "takemiya-kosmisch",
-    "title": "Takemiya Masaki: kosmisches Go",
-    "blurb": "Takemiya baute riesige Einflusssphären in der Brettmitte statt Ecken zu sichern. Sein Stil zeigt, wie man in großen Flächen denkt.",
+    "id": "takemiya-cosmic",
+    "title": {
+      "en": "Takemiya Masaki: cosmic go",
+      "de": "Takemiya Masaki: kosmisches Go"
+    },
+    "blurb": {
+      "en": "Takemiya built huge spheres of influence in the centre instead of securing corners. His style shows how to think in large areas.",
+      "de": "Takemiya baute riesige Einflusssphären in der Brettmitte statt Ecken zu sichern. Sein Stil zeigt, wie man in großen Flächen denkt."
+    },
     "games": [
       "honinbo-title-hon-1980-1",
       "honinbo-title-hon-1980-2",
@@ -165,8 +189,14 @@
   },
   {
     "id": "kisei-1983",
-    "title": "Kisei 1983: Cho Chikun gegen Fujisawa Shuko",
-    "blurb": "Cho Chikun lag 0:3 zurück und gewann die nächsten vier Partien. Ein Lehrstück über Kampfgeist gegen den eigenwilligsten Strategen seiner Zeit.",
+    "title": {
+      "en": "Kisei 1983: Cho Chikun against Fujisawa Shuko",
+      "de": "Kisei 1983: Cho Chikun gegen Fujisawa Shuko"
+    },
+    "blurb": {
+      "en": "Cho Chikun was 0–3 down and won the next four games. A lesson in fighting spirit against the most idiosyncratic strategist of his time.",
+      "de": "Cho Chikun lag 0:3 zurück und gewann die nächsten vier Partien. Ein Lehrstück über Kampfgeist gegen den eigenwilligsten Strategen seiner Zeit."
+    },
     "games": [
       "kisei-title-kis-1983-1",
       "kisei-title-kis-1983-2",
@@ -179,8 +209,14 @@
   },
   {
     "id": "cho-chikun-honinbo",
-    "title": "Cho Chikun: zehnmal Honinbo",
-    "blurb": "Von 1989 bis 1998 gewann Cho Chikun den Honinbo zehnmal in Folge. Er sichert früh Gebiet und lebt danach in jedem gegnerischen Einflussgebiet.",
+    "title": {
+      "en": "Cho Chikun: ten times Honinbo",
+      "de": "Cho Chikun: zehnmal Honinbo"
+    },
+    "blurb": {
+      "en": "From 1989 to 1998 Cho Chikun won the Honinbo title ten times in a row. He takes territory early and then lives inside every sphere of influence of his opponent.",
+      "de": "Von 1989 bis 1998 gewann Cho Chikun den Honinbo zehnmal in Folge. Er sichert früh Gebiet und lebt danach in jedem gegnerischen Einflussgebiet."
+    },
     "games": [
       "honinbo-title-hon-1989-1",
       "honinbo-title-hon-1989-3",
@@ -216,8 +252,14 @@
   },
   {
     "id": "nie-weiping-super-go",
-    "title": "Nie Weiping im China-Japan Super Go",
-    "blurb": "1985 schlug Nie Weiping als letzter chinesischer Spieler nacheinander Kobayashi Koichi, Kato Masao und Fujisawa Shuko und entschied damit den ersten Super-Go-Wettbewerb für China. Hier seine Partien der ersten vier Wettbewerbe bis 1988. Diese Siege machten Go in China zum Volkssport.",
+    "title": {
+      "en": "Nie Weiping in the China–Japan Super Go",
+      "de": "Nie Weiping im China-Japan Super Go"
+    },
+    "blurb": {
+      "en": "In 1985, as China's last player, Nie Weiping beat Kobayashi Koichi, Kato Masao and Fujisawa Shuko one after another and won the first Super Go series for China. Here are his games from the first four series up to 1988. These wins made go a popular sport in China.",
+      "de": "1985 schlug Nie Weiping als letzter chinesischer Spieler nacheinander Kobayashi Koichi, Kato Masao und Fujisawa Shuko und entschied damit den ersten Super-Go-Wettbewerb für China. Hier seine Partien der ersten vier Wettbewerbe bis 1988. Diese Siege machten Go in China zum Volkssport."
+    },
     "games": [
       "cjsupergo-cjsg-01-13",
       "cjsupergo-cjsg-01-14",
@@ -235,8 +277,14 @@
   },
   {
     "id": "ing-cup-1989",
-    "title": "Cho Hunhyun und der erste Ing-Cup",
-    "blurb": "1989 gewann Cho Hunhyun die erste inoffizielle Weltmeisterschaft gegen Nie Weiping. Damit begann der Aufstieg des koreanischen Go.",
+    "title": {
+      "en": "Cho Hunhyun and the first Ing Cup",
+      "de": "Cho Hunhyun und der erste Ing-Cup"
+    },
+    "blurb": {
+      "en": "In 1989 Cho Hunhyun won the first unofficial world championship against Nie Weiping. It marked the beginning of the rise of Korean go.",
+      "de": "1989 gewann Cho Hunhyun die erste inoffizielle Weltmeisterschaft gegen Nie Weiping. Damit begann der Aufstieg des koreanischen Go."
+    },
     "games": [
       "ing-01-01",
       "ing-01-09",
@@ -251,8 +299,14 @@
   },
   {
     "id": "lee-changho-finals",
-    "title": "Lee Changho: der Stein-Buddha",
-    "blurb": "Lee Changho dominierte die 1990er und frühen 2000er mit unerschütterlichem Gleichgewicht und dem genauesten Endspiel der Go-Geschichte. Hier seine Finals um Weltmeistertitel.",
+    "title": {
+      "en": "Lee Changho: the Stone Buddha",
+      "de": "Lee Changho: der Stein-Buddha"
+    },
+    "blurb": {
+      "en": "Lee Changho dominated the 1990s and early 2000s with unshakeable balance and the most accurate endgame in the history of go. Here are his world championship finals.",
+      "de": "Lee Changho dominierte die 1990er und frühen 2000er mit unerschütterlichem Gleichgewicht und dem genauesten Endspiel der Go-Geschichte. Hier seine Finals um Weltmeistertitel."
+    },
     "games": [
       "lg-01-f1",
       "lg-01-f3",
@@ -288,8 +342,14 @@
   },
   {
     "id": "lee-sedol-finals",
-    "title": "Lee Sedol: Kampfgeist",
-    "blurb": "Lee Sedol suchte den Kampf in jeder Ecke und fand Züge, die niemand sonst sah. Seine Weltmeisterschafts-Finals bis 2015.",
+    "title": {
+      "en": "Lee Sedol: fighting spirit",
+      "de": "Lee Sedol: Kampfgeist"
+    },
+    "blurb": {
+      "en": "Lee Sedol looked for a fight in every corner and found moves nobody else saw. His world championship finals up to 2015.",
+      "de": "Lee Sedol suchte den Kampf in jeder Ecke und fand Züge, die niemand sonst sah. Seine Weltmeisterschafts-Finals bis 2015."
+    },
     "games": [
       "lg-05-f1",
       "lg-05-f2",
@@ -325,8 +385,14 @@
   },
   {
     "id": "alphago-matches",
-    "title": "AlphaGo gegen Fan Hui, Lee Sedol und Ke Jie",
-    "blurb": "Die Matches, mit denen eine KI die besten Menschen schlug, darunter Zug 37 in Partie 2 und Lee Sedols „Gottes Zug“ 78 in Partie 4.",
+    "title": {
+      "en": "AlphaGo against Fan Hui, Lee Sedol and Ke Jie",
+      "de": "AlphaGo gegen Fan Hui, Lee Sedol und Ke Jie"
+    },
+    "blurb": {
+      "en": "The matches in which an AI beat the best humans, including move 37 in game 2 and Lee Sedol's \"divine move\" 78 in game 4.",
+      "de": "Die Matches, mit denen eine KI die besten Menschen schlug, darunter Zug 37 in Partie 2 und Lee Sedols „Gottes Zug“ 78 in Partie 4."
+    },
     "games": [
       "alphago-fanhui-1",
       "alphago-fanhui-2",
@@ -345,8 +411,14 @@
   },
   {
     "id": "alphago-master",
-    "title": "AlphaGo Master: 60 Siege online",
-    "blurb": "Zum Jahreswechsel 2016/17 gewann ein unbekannter Account namens „Master“ 60 Schnellpartien gegen die Weltspitze. Er stellte die Eröffnungslehre auf den Kopf.",
+    "title": {
+      "en": "AlphaGo Master: 60 wins online",
+      "de": "AlphaGo Master: 60 Siege online"
+    },
+    "blurb": {
+      "en": "Around the turn of the year 2016/17 an unknown account called \"Master\" won 60 fast games against the world's best players. It turned opening theory upside down.",
+      "de": "Zum Jahreswechsel 2016/17 gewann ein unbekannter Account namens „Master“ 60 Schnellpartien gegen die Weltspitze. Er stellte die Eröffnungslehre auf den Kopf."
+    },
     "games": [
       "alphago-newyear2017-t01",
       "alphago-newyear2017-t03",
@@ -392,8 +464,14 @@
   },
   {
     "id": "alphago-selfplay",
-    "title": "AlphaGo gegen sich selbst",
-    "blurb": "Partien, die AlphaGo und AlphaGo Zero gegeneinander spielten. Reiner KI-Stil ohne menschliche Vorbilder.",
+    "title": {
+      "en": "AlphaGo against itself",
+      "de": "AlphaGo gegen sich selbst"
+    },
+    "blurb": {
+      "en": "Games that AlphaGo and AlphaGo Zero played against each other. Pure AI style without human models.",
+      "de": "Partien, die AlphaGo und AlphaGo Zero gegeneinander spielten. Reiner KI-Stil ohne menschliche Vorbilder."
+    },
     "games": [
       "alphago-selfplay2-g01",
       "alphago-selfplay2-g03",
@@ -428,9 +506,15 @@
     ]
   },
   {
-    "id": "weltspitze-heute",
-    "title": "Shin Jinseo und die Weltspitze",
-    "blurb": "Weltmeisterschafts-Finals seit 2016: Ke Jie, Park Junghwan, Shin Jinseo und die Generation, die mit KI trainiert.",
+    "id": "world-elite-today",
+    "title": {
+      "en": "Shin Jinseo and today's world elite",
+      "de": "Shin Jinseo und die Weltspitze"
+    },
+    "blurb": {
+      "en": "World championship finals since 2016: Ke Jie, Park Junghwan, Shin Jinseo and the generation that trains with AI.",
+      "de": "Weltmeisterschafts-Finals seit 2016: Ke Jie, Park Junghwan, Shin Jinseo und die Generation, die mit KI trainiert."
+    },
     "games": [
       "lg-20-f1",
       "lg-20-f3",
@@ -475,9 +559,15 @@
     ]
   },
   {
-    "id": "japan-heute",
-    "title": "Japans Titelkämpfe heute",
-    "blurb": "Iyama Yuta, Ichiriki Ryo und Shibano Toramaru in den großen japanischen Titelkämpfen seit 2016.",
+    "id": "japan-today",
+    "title": {
+      "en": "Japan's title matches today",
+      "de": "Japans Titelkämpfe heute"
+    },
+    "blurb": {
+      "en": "Iyama Yuta, Ichiriki Ryo and Shibano Toramaru in the major Japanese title matches since 2016.",
+      "de": "Iyama Yuta, Ichiriki Ryo und Shibano Toramaru in den großen japanischen Titelkämpfen seit 2016."
+    },
     "games": [
       "kisei-title-kis-2016-1",
       "honinbo-title-hon-2016-4",

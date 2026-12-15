@@ -6,7 +6,7 @@ EV[7th Honinbo Title]RO[1]DT[1952-05-06,07]PC[Tokyo]KM[4.5]RE[B+R]SO[https://exa
 ;B[pd];W[dc];B[];W[tt])`;
 
 describe('parseGame', () => {
-  it('liest die Kopfdaten', () => {
+  it('reads the header', () => {
     const g = parseGame(SAMPLE);
     expect(g.size).toBe(19);
     expect(g.meta.black).toEqual({ name: 'Takagawa Kaku', rank: '8p' });
@@ -21,7 +21,7 @@ describe('parseGame', () => {
     expect(g.meta.source).toBe('https://example.org/a.sgf');
   });
 
-  it('liest Züge und erkennt Passen als leeren Wert und als tt', () => {
+  it('reads moves and recognises a pass as empty value and as tt', () => {
     expect(parseGame(SAMPLE).moves).toEqual([
       { color: 'B', vertex: [15, 3] },
       { color: 'W', vertex: [3, 2] },
@@ -30,7 +30,7 @@ describe('parseGame', () => {
     ]);
   });
 
-  it('folgt bei Varianten nur der Hauptlinie', () => {
+  it('follows only the main line when there are variations', () => {
     const g = parseGame('(;SZ[19];B[pd](;W[dd];B[pp])(;W[dp]))');
     expect(g.moves.map((m) => m.vertex)).toEqual([
       [15, 3],
@@ -39,7 +39,7 @@ describe('parseGame', () => {
     ]);
   });
 
-  it('liest Vorgabesteine, auch in komprimierter Schreibweise', () => {
+  it('reads handicap stones, also in compressed notation', () => {
     const g = parseGame('(;SZ[19]HA[4]AB[dd][pp][dp:dq]AW[qq];W[qd])');
     expect(g.meta.handicap).toBe(4);
     expect(g.setup.black).toEqual([
@@ -52,23 +52,23 @@ describe('parseGame', () => {
     expect(g.moves).toEqual([{ color: 'W', vertex: [16, 3] }]);
   });
 
-  it('nimmt 19x19 an, wenn SZ fehlt, und nutzt DTX, wenn DT fehlt', () => {
+  it('assumes 19x19 without SZ and uses DTX without DT', () => {
     const g = parseGame('(;PB[A]PW[B]DTX[1846-09-11];B[pd])');
     expect(g.size).toBe(19);
     expect(g.meta.date).toBe('1846-09-11');
   });
 
-  it('setzt Ersatznamen, wenn keine Spieler angegeben sind', () => {
+  it('uses placeholder names when no players are given', () => {
     const g = parseGame('(;SZ[19];B[pd])');
-    expect(g.meta.black.name).toBe('Schwarz');
-    expect(g.meta.white.name).toBe('Weiß');
+    expect(g.meta.black.name).toBe('Black');
+    expect(g.meta.white.name).toBe('White');
   });
 
-  it('wirft GameParseError bei einer Datei ohne Partie', () => {
-    expect(() => parseGame('kein sgf')).toThrow(GameParseError);
+  it('throws GameParseError for a file without a game', () => {
+    expect(() => parseGame('not an sgf')).toThrow(GameParseError);
   });
 
-  it('wirft GameParseError bei einer Koordinate außerhalb des Bretts', () => {
+  it('throws GameParseError for a coordinate outside the board', () => {
     expect(() => parseGame('(;SZ[9];B[pd])')).toThrow(GameParseError);
   });
 });

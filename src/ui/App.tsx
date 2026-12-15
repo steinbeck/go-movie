@@ -1,4 +1,7 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import { LangContext, langState } from '../i18n/context.ts';
+import type { Lang } from '../i18n/lang.ts';
 import type { Library } from '../library/types.ts';
 import { browserBackend, createStore } from '../storage/storage.ts';
 import { AboutView } from './AboutView.tsx';
@@ -14,14 +17,29 @@ const store = createStore(browserBackend());
 
 export function App() {
   const route = useHashRoute();
+  const [lang, setLang] = useState<Lang>(() => store.getLang());
   const [library, setLibrary] = useState<Library | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
   const [favorites, setFavorites] = useState(() => store.getFavorites());
   const [seen, setSeen] = useState(() => store.getSeen());
   const marks = useMemo(() => ({ favorites, seen }), [favorites, seen]);
 
+  const language = useMemo(
+    () =>
+      langState(lang, (next) => {
+        store.setLang(next);
+        setLang(next);
+      }),
+    [lang],
+  );
+  const t = language.t;
+
   useEffect(() => {
-    loadLibrary().then(setLibrary, (e: Error) => setError(e.message));
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  useEffect(() => {
+    loadLibrary().then(setLibrary, () => setFailed(true));
   }, []);
 
   useEffect(() => {
@@ -31,8 +49,9 @@ export function App() {
   const toggleFavorite = (id: string) => setFavorites(store.toggleFavorite(id));
   const markSeen = (id: string) => setSeen(store.markSeen(id));
 
+  let view: ComponentChildren;
   if (route.name === 'game') {
-    return (
+    view = (
       <PlayerView
         key={route.id}
         id={route.id}
@@ -42,30 +61,29 @@ export function App() {
         onSeen={markSeen}
       />
     );
-  }
-  if (error) {
-    return (
+  } else if (failed) {
+    view = (
       <Message
-        title="Keine Verbindung"
-        text={error}
+        title={t.errors.noConnectionTitle}
+        text={t.errors.libraryLoadFailed}
         action={
           <button type="button" class="button" onClick={() => window.location.reload()}>
-            Neu laden
+            {t.errors.reload}
           </button>
         }
       />
     );
+  } else if (!library) {
+    view = <p class="loading">{t.loadingGames}</p>;
+  } else if (route.name === 'collection') {
+    view = <CollectionView library={library} marks={marks} id={route.id} onToggleFavorite={toggleFavorite} />;
+  } else if (route.name === 'all') {
+    view = <AllGamesView library={library} marks={marks} onToggleFavorite={toggleFavorite} />;
+  } else if (route.name === 'about') {
+    view = <AboutView library={library} />;
+  } else {
+    view = <HomeView library={library} marks={marks} store={store} />;
   }
-  if (!library) return <p class="loading">Partien werden geladen …</p>;
 
-  switch (route.name) {
-    case 'collection':
-      return <CollectionView library={library} marks={marks} id={route.id} onToggleFavorite={toggleFavorite} />;
-    case 'all':
-      return <AllGamesView library={library} marks={marks} onToggleFavorite={toggleFavorite} />;
-    case 'about':
-      return <AboutView library={library} />;
-    default:
-      return <HomeView library={library} marks={marks} store={store} />;
-  }
+  return <LangContext.Provider value={language}>{view}</LangContext.Provider>;
 }

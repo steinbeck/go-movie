@@ -76,6 +76,8 @@ export interface Messages {
     sound: string;
     soundTitle: string;
     favorite: string;
+    download: string;
+    downloadTitle: string;
   };
   result: {
     unknown: string;
@@ -181,6 +183,8 @@ const en: Messages = {
     sound: 'Sound',
     soundTitle: 'Sound (M)',
     favorite: 'Favourite',
+    download: 'Download SGF',
+    downloadTitle: 'Save this game as an SGF file',
   },
   result: {
     unknown: 'Result unknown',
@@ -286,6 +290,8 @@ const de: Messages = {
     sound: 'Ton',
     soundTitle: 'Ton (M)',
     favorite: 'Favorit',
+    download: 'SGF herunterladen',
+    downloadTitle: 'Diese Partie als SGF-Datei speichern',
   },
   result: {
     unknown: 'Ergebnis unbekannt',

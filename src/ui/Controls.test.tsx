@@ -11,6 +11,7 @@ function props(overrides: Partial<ControlsProps> = {}): ControlsProps {
     state: { index: 10, total: 200, phase: 'paused', speedMs: 2000, loop: true },
     prefs: { speedMs: 2000, loop: true, sound: false },
     favorite: false,
+    download: { url: '/go-movie/games/x-1.sgf', fileName: '2016-01-14 A vs B.sgf' },
     onToggle: vi.fn(),
     onStep: vi.fn(),
     onSeek: vi.fn(),
@@ -67,5 +68,12 @@ describe('Controls', () => {
     );
     expect(screen.getByText('2,0 s pro Zug')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Abspielen' })).toBeTruthy();
+  });
+
+  it('offers the game as an SGF download', () => {
+    render(<Controls {...props()} />);
+    const link = screen.getByRole('link', { name: /Download SGF/ });
+    expect(link.getAttribute('href')).toBe('/go-movie/games/x-1.sgf');
+    expect(link.getAttribute('download')).toBe('2016-01-14 A vs B.sgf');
   });
 });

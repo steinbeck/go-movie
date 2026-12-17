@@ -36,8 +36,12 @@ export async function loadLibrary(fetchFn: typeof fetch = fetch): Promise<Librar
   };
 }
 
+export function gameUrl(id: string): string {
+  return `${base}games/${encodeURIComponent(id)}.sgf`;
+}
+
 export async function loadGameText(id: string, fetchFn: typeof fetch = fetch): Promise<string> {
-  const response = await request(`${base}games/${encodeURIComponent(id)}.sgf`, fetchFn, 'game-failed');
+  const response = await request(gameUrl(id), fetchFn, 'game-failed');
   if (response.status === 404) throw new LoadError('game-not-found');
   if (!response.ok) throw new LoadError('game-failed');
   // some servers answer unknown paths with the start page instead of 404

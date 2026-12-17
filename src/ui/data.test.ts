@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { LoadError, loadGameText, loadLibrary } from './data.ts';
+import { gameUrl, LoadError, loadGameText, loadLibrary } from './data.ts';
 
 const ok = (body: unknown) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status: 200 });
 
@@ -56,5 +56,11 @@ describe('loadGameText', () => {
       throw new TypeError('Load failed');
     });
     expect(await errorCode(loadGameText('x-1', fetchFn as unknown as typeof fetch))).toBe('game-failed');
+  });
+});
+
+describe('gameUrl', () => {
+  it('points to the SGF file below the base path', () => {
+    expect(gameUrl('kisei-title-kis-2016-1')).toBe(`${import.meta.env.BASE_URL}games/kisei-title-kis-2016-1.sgf`);
   });
 });

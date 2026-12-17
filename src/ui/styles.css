@@ -220,3 +220,5 @@ kbd { font-family: ui-monospace, Menlo, monospace; font-size: 0.85em; border: 1p
 .topbar-links { align-items: center; }
 .player-top .lang-switch { margin-left: auto; }
 .link-button { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; color: inherit; font: inherit; }
+
+a.toggle { text-decoration: none; }

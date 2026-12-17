@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { eventLabel, formatDate, formatNumber, formatPlayer } from './format.ts';
+import { eventLabel, formatDate, formatNumber, formatPlayer, sgfFileName } from './format.ts';
 
 describe('format', () => {
   it('formats a player with rank', () => {
@@ -27,5 +27,14 @@ describe('format', () => {
   it('formats numbers for the language', () => {
     expect(formatNumber(6.5, 'en')).toBe('6.5');
     expect(formatNumber(6.5, 'de')).toBe('6,5');
+  });
+
+  it('builds a readable SGF file name', () => {
+    expect(sgfFileName('2016-01-14', 'Yamashita Keigo', 'Iyama Yuta')).toBe('2016-01-14 Yamashita Keigo vs Iyama Yuta.sgf');
+    expect(sgfFileName(undefined, 'AlphaGo', 'AlphaGo')).toBe('AlphaGo vs AlphaGo.sgf');
+  });
+
+  it('removes characters that file systems do not allow', () => {
+    expect(sgfFileName('2001', 'A/B', 'C:D?')).toBe('2001 A-B vs C-D-.sgf');
   });
 });

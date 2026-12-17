@@ -10,9 +10,10 @@ import { useLang } from '../i18n/context.ts';
 import type { Prefs, Store } from '../storage/storage.ts';
 import { Board } from './Board.tsx';
 import { Controls } from './Controls.tsx';
-import { LoadError, loadGameText } from './data.ts';
+import { gameUrl, LoadError, loadGameText } from './data.ts';
 import { GameInfo } from './GameInfo.tsx';
 import { LanguageSwitch } from './LanguageSwitch.tsx';
+import { sgfFileName } from './format.ts';
 import { Message } from './Message.tsx';
 import { commandForKey } from './shortcuts.ts';
 import { hasInAppHistory } from './useHashRoute.ts';
@@ -222,6 +223,7 @@ export function PlayerView({ id, store, favorite, onToggleFavorite, onSeen }: Pr
           state={state}
           prefs={prefs}
           favorite={favorite}
+          download={{ url: gameUrl(id), fileName: sgfFileName(meta.date, meta.black.name, meta.white.name) }}
           onToggle={() => player()?.toggle()}
           onStep={(d) => player()?.step(d)}
           onSeek={(i) => player()?.seek(i)}

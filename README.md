@@ -12,6 +12,7 @@ again builds a feel for shape and the flow of the stones.
   games with filters and a random pick.
 - Playback at 0.25 to 10 seconds per move, endless loop, stone sound, the last move
   marked, a slider across the whole game, keyboard shortcuts.
+- Every game can be downloaded as an SGF file from its page.
 - Runs in the browser on iPad, iPhone and Mac, also offline ("Add to Home Screen").
 - English by default, with a switch to German. Favourites, "seen" and the language are
   remembered on each device.

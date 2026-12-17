@@ -50,6 +50,13 @@ export const MuteIcon = (p: IconProps) => (
     <path d="M16 9.5l5 5M21 9.5l-5 5" />
   </Icon>
 );
+export const DownloadIcon = (p: IconProps) => (
+  <Icon {...p} stroke>
+    <path d="M12 4v11" />
+    <path d="M7 10.5l5 5 5-5" />
+    <path d="M5 20h14" />
+  </Icon>
+);
 export const StarIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M12 2.5l2.9 6.1 6.6.7-4.9 4.5 1.4 6.6L12 17l-6 3.4 1.4-6.6-4.9-4.5 6.6-.7z" />

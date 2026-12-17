@@ -2,12 +2,13 @@ import { useLang } from '../i18n/context.ts';
 import type { PlayerState } from '../player/player.ts';
 import { formatSpeed, msToSlider, SLIDER_MAX, sliderToMs } from '../player/speed.ts';
 import type { Prefs } from '../storage/storage.ts';
-import { FirstIcon, LastIcon, LoopIcon, MuteIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, SoundIcon, StarIcon } from './icons.tsx';
+import { DownloadIcon, FirstIcon, LastIcon, LoopIcon, MuteIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, SoundIcon, StarIcon } from './icons.tsx';
 
 export interface ControlsProps {
   state: PlayerState;
   prefs: Prefs;
   favorite: boolean;
+  download: { url: string; fileName: string };
   onToggle: () => void;
   onStep: (delta: 1 | -1) => void;
   onSeek: (index: number) => void;
@@ -85,6 +86,9 @@ export function Controls(p: ControlsProps) {
         <button type="button" class={p.favorite ? 'toggle on' : 'toggle'} aria-pressed={p.favorite} onClick={p.onFavorite}>
           <StarIcon size={18} /> {c.favorite}
         </button>
+        <a class="toggle" href={p.download.url} download={p.download.fileName} title={c.downloadTitle}>
+          <DownloadIcon size={18} /> {c.download}
+        </a>
       </div>
     </div>
   );

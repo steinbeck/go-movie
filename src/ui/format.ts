@@ -21,6 +21,12 @@ export function formatDate(date: string | undefined, lang: Lang = DEFAULT_LANG):
   return lang === 'de' ? `${Number(day)}. ${monthName} ${year}` : `${Number(day)} ${monthName} ${year}`;
 }
 
+/** Readable file name for a game, e.g. "2016-01-14 Yamashita Keigo vs Iyama Yuta.sgf" */
+export function sgfFileName(date: string | undefined, black: string, white: string): string {
+  const name = [date, `${black} vs ${white}`].filter(Boolean).join(' ');
+  return `${name.replace(/[\\/:*?"<>|]/g, '-')}.sgf`;
+}
+
 export function formatNumber(n: number, lang: Lang = DEFAULT_LANG): string {
   return n.toLocaleString(messages[lang].locale);
 }
